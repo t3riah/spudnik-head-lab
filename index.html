@@ -24,11 +24,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 450px}
 #stage{position:absolute;inset:0;width:100%;height:100%;animation:fl 7s ease-in-out infinite;will-change:transform}
 @keyframes fl{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){#stage{animation:none}}
 aside{display:flex;border-left:1px solid var(--ln);background:var(--pn);min-height:0;min-width:0}
-#rail{display:flex;flex-direction:column;width:90px;overflow-y:auto;border-right:1px solid var(--ln);padding:6px;gap:2px;flex:none}
+.rw{display:flex;flex-direction:column;width:90px;flex:none;border-right:1px solid var(--ln)}.rv{border:0;background:none;padding:4px 0;font-size:19px;line-height:1;color:var(--mu);transform:rotate(90deg);flex:none}.rv:disabled{opacity:.25;cursor:default}
+#rail{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding:6px;gap:2px}
+#rail.more{mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
 #rail button{border:0;background:none;border-radius:10px;padding:7px 2px;font-size:11.5px;font-weight:600;color:var(--mu)}
 #rail i{display:block;font-style:normal;font-size:21px}#rail .on{background:var(--ch);color:var(--tx);box-shadow:inset 3px 0 var(--ac)}
 #pb{flex:1;overflow-y:auto;padding:0 14px 18px;overscroll-behavior:contain}
-.ph{position:sticky;top:0;z-index:2;background:var(--pn);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 6px}h2{margin:0;font-size:18px}
+.ph{position:sticky;top:0;z-index:2;background:var(--pn);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0 6px}h2{margin:0;font-size:18px}
 h3{margin:16px 0 6px;font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .opt{border:2px solid var(--ln);border-radius:14px;background:radial-gradient(circle at 50% 35%,#2a2160,#0c0a1e);color:#e8ebff;padding:2px 2px 6px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -47,11 +49,15 @@ dialog{width:min(560px,92vw);background:var(--pn);color:var(--tx);border:1px sol
 @media(max-width:900px){.lb,h1 small{display:none}#vm button{padding:14px 11px;font-size:12.5px}
 main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,10fr) minmax(0,11fr)}#sw{padding:6px}
 aside{border-left:0;border-top:1px solid var(--ln);flex-direction:column;border-radius:16px 16px 0 0;box-shadow:0 -6px 18px #0002}
-#rail{flex-direction:row;width:auto;border-right:0;border-bottom:1px solid var(--ln);overflow-x:auto;overflow-y:hidden;padding:4px 6px;scrollbar-width:none}
+.rw{flex-direction:row;width:auto;border-right:0;border-bottom:1px solid var(--ln)}
+#rail{flex-direction:row;flex:1;min-width:0;border-bottom:0;overflow-x:auto;overflow-y:hidden;padding:4px 6px;scrollbar-width:none}
+#rail.more{mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+.rv{transform:none;width:40px;min-height:44px;font-size:21px}
 #rail button{flex:0 0 auto;min-width:62px;padding:5px 2px}#rail i{font-size:20px}#rail .on{box-shadow:inset 0 -3px var(--ac)}
 #pb{padding:0 12px 18px}header{padding:6px 8px;gap:4px;overflow-x:auto;scrollbar-width:none}h1{font-size:14px}.b{padding:8px 6px;min-height:44px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.sw{width:44px;height:44px}.tg{padding:12px 16px}.tx{font-size:16px;padding:10px}input[type=range]{height:36px}dialog textarea{font-size:16px}}
-@media(max-width:900px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 48%;grid-template-rows:minmax(0,1fr)}aside{border-top:0;border-left:1px solid var(--ln);border-radius:0;flex-direction:row}#rail{flex-direction:column;width:66px;border-bottom:0;border-right:1px solid var(--ln);overflow-x:hidden;overflow-y:auto}#rail button{min-width:0}#rail .on{box-shadow:inset 3px 0 var(--ac)}}
+@media(max-width:900px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 48%;grid-template-rows:minmax(0,1fr)}aside{border-top:0;border-left:1px solid var(--ln);border-radius:0;flex-direction:row}.rw{flex-direction:column;width:66px;border-bottom:0;border-right:1px solid var(--ln)}
+#rail{flex-direction:column;width:auto;border-bottom:0;border-right:0;overflow-x:hidden;overflow-y:auto}#rail button{min-width:0}#rail .on{box-shadow:inset 3px 0 var(--ac)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="hlg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -62,7 +68,7 @@ aside{border-left:0;border-top:1px solid var(--ln);flex-direction:column;border-
 <radialGradient id="gls" cx=".4" cy=".3" r=".9"><stop offset=".6" stop-color="#bfe6ff" stop-opacity=".07"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".32"/></radialGradient>
 <g id="tx"></g></defs></svg>
 <header><h1><b>Spud</b>nik<small>Head Lab</small></h1><button class="b" id="un" aria-label="Undo">↶<span class="lb"> Undo</span></button><button class="b" id="re" aria-label="Redo">↷<span class="lb"> Redo</span></button><button class="b" id="rs" aria-label="Reset">⟲<span class="lb"> Reset</span></button><button class="b" id="rn" aria-label="Random head">🎲<span class="lb"> Random head</span></button><button class="b" id="ra" aria-label="Random everything">🌠<span class="lb"> Random everything</span></button><button class="b" id="ex" aria-label="Export or import">⇪<span class="lb"> Export / import</span></button></header>
-<main><section id="sw"><div id="stw"><svg id="bgs" xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="-300 -330 600 660"></svg><div id="vm"><button data-m="wide" title="See the whole sky">Wide</button><button data-m="full" title="Whole head">Full</button><button data-m="face" title="Face close-up">Face</button><button data-m="auto" class="on" title="Zooms to the part you are editing. Tap its tab again to zoom out.">Auto</button></div></div></section><aside><nav id="rail"></nav><div id="pb"></div></aside></main>
+<main><section id="sw"><div id="stw"><svg id="bgs" xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="-300 -330 600 660"></svg><div id="vm"><button data-m="wide" title="See the whole sky">Wide</button><button data-m="full" title="Whole head">Full</button><button data-m="face" title="Face close-up">Face</button><button data-m="auto" class="on" title="Zooms to the part you are editing. Tap its tab again to zoom out.">Auto</button></div></div></section><aside><div class="rw"><button id="rl" class="rv" aria-label="Earlier tabs">‹</button><nav id="rail"></nav><button id="rr" class="rv" aria-label="More tabs">›</button></div><div id="pb"></div></aside></main>
 <dialog id="dlg"><h2>Export / import</h2><p>Copy this JSON to keep your head. To restore one, paste it here and press Load.</p><textarea class="tx" id="jt"></textarea><div class="row"><button class="b" id="jc">Copy</button><button class="b" id="jl">Load pasted JSON</button><button class="b" id="jx">Close</button></div><p id="jm"></p></dialog>
 <script>
 const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],INK='#1a1230';
@@ -220,19 +226,24 @@ const isOn=v=>tab==='head'?S.head.o===v:tab==='mood'?false:SL[tab].multi?S.s[tab
 const refreshOn=()=>document.querySelectorAll('#pb .opt').forEach(b=>b.classList.toggle('on',isOn(b.dataset.v)));
 const grid=items=>`<div class="grid">`+items.map(o=>`<button class="opt${isOn(o[0])?' on':''}" data-v="${o[0]}">${thumb(tab,o[0])}<span>${o[1]}</span></button>`).join('')+'</div>';
 const sld=(w,k,l,mn,mx,stp,v)=>`<label class="sl">${l}<input type="range" data-w="${w}" data-k="${k}" min="${mn}" max="${mx}" step="${stp}" value="${v}"><b>${(+v).toFixed(stp<1?2:0)}</b></label>`;
-function drawPanel(){let h=`<div class="ph"><h2>${TM[tab][1]}</h2><button class="b" data-act="rnd">🎲 Surprise me</button></div>`;
+function drawPanel(){let h=`<div class="ph"><h2>${TM[tab][1]}</h2><button class="b" data-act="rnd">🎲 Surprise me</button><button class="b" data-act="rndAll">🌠 Random everything</button><button class="b" data-act="reset">⟲ Reset</button></div>`;
 if(tab==='mood')h+=grid(MD);else if(tab==='sky')h+=skyH();else if(tab==='cosmos')h+=cosH();
 else if(tab==='head'){const H=S.head;h+=grid(SHL)+`<h3>Skin</h3><div class="sws">`+PAL.sk.map(v=>`<button class="sw${H.c===v?' on':''}" data-hc="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`<label class="sw cu"><input type="color" data-hci value="${H.c}" aria-label="Custom colour"></label></div><h3>Texture</h3><div class="tgs">`+['smooth','bumpy','rough','brushed','mottled'].map(t=>`<button class="tg${H.tex===t?' on':''}" data-tex="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')+'</div><h3>Shape &amp; finish</h3>'+sld('head','a','Width',.6,1.4,.01,H.a)+sld('head','b','Height',.7,1.3,.01,H.b)+sld('head','amt','Texture depth',0,1,.01,H.amt)+sld('head','shine','Shine',0,1,.01,H.shine)}
 else{const sl=SL[tab],st=S.s[tab],op=sl.o.find(x=>x[0]===st.o);h+=grid(sl.o)+`<h3>Colour</h3><div class="sws">`+(sl.skin?`<button class="sw${st.c==='skin'?' on':''}" data-c="skin" style="background:${S.head.c}" title="Match head" aria-label="Match head">⌂</button>`:'')+PAL[sl.pal].map(v=>`<button class="sw${st.c===v?' on':''}" data-c="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`<label class="sw cu"><input type="color" data-ci value="${st.c==='skin'?S.head.c:st.c}" aria-label="Custom colour"></label></div>`+
 `<details${tune?' open':''}><summary>Fine-tune placement</summary>`+sld(tab,'x','Left / right',-120,120,1,st.x)+sld(tab,'y','Up / down',-120,120,1,st.y)+sld(tab,'s','Size',.4,2.2,.01,st.s)+sld(tab,'r','Tilt',-60,60,1,st.r)+(op&&op[3]?sld(tab,'g','Spacing',-60,90,1,st.g):'')+`<button class="b" data-act="rt">Reset placement</button></details>`}
 const pb=$('#pb'),y=pb.scrollTop;pb.innerHTML=h;pb.scrollTop=y}
-function drawRail(){const r=$('#rail'),x=r.scrollLeft,y=r.scrollTop;r.innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}"><i>${TM[t][0]}</i>${TM[t][1]}</button>`).join('');r.scrollLeft=x;r.scrollTop=y}
+function drawRail(){const r=$('#rail'),x=r.scrollLeft,y=r.scrollTop;r.innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}"><i>${TM[t][0]}</i>${TM[t][1]}</button>`).join('');r.scrollLeft=x;r.scrollTop=y;railBtns()}
 /* ---------- events ---------- */
 function goTab(t,fresh){const same=t===tab;tab=t;focused=same?!focused:true;drawRail();drawPanel();drawBG();if(fresh&&!same)$('#pb').scrollTop=0;setView(true);const a=$('#rail .on');a&&a.scrollIntoView({inline:'center',block:'nearest'})}
+function railBtns(){const r=$('#rail'),hor=r.scrollWidth>r.clientWidth+1,ver=r.scrollHeight>r.clientHeight+1;$('#rl').disabled=hor?r.scrollLeft<=2:ver?r.scrollTop<=2:true;$('#rr').disabled=hor?r.scrollLeft+r.clientWidth>=r.scrollWidth-2:ver?r.scrollTop+r.clientHeight>=r.scrollHeight-2:true;r.classList.toggle('more',hor?r.scrollLeft+r.clientWidth<r.scrollWidth-4:ver?r.scrollTop+r.clientHeight<r.scrollHeight-4:false)}
+function railStep(d){const r=$('#rail');if(r.scrollWidth>r.clientWidth+1)r.scrollBy({left:d*200,behavior:'smooth'});else r.scrollBy({top:d*200,behavior:'smooth'})}
+$('#rl').onclick=()=>railStep(-1);$('#rr').onclick=()=>railStep(1);$('#rail').addEventListener('scroll',railBtns,{passive:true});addEventListener('resize',railBtns);
 $('#rail').onclick=e=>{const b=e.target.closest('[data-t]');if(b)goTab(b.dataset.t,1)};
 $('#stage').onclick=e=>{const g=e.target.closest('[data-s]');if(g)goTab(g.dataset.s,1)};
 $('#pb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.act==='rnd')mut(()=>tab==='mood'?mood(pick(MD)[0]):tab==='head'?rndHead():tab==='sky'||tab==='cosmos'?rndSky():rndSlot(tab));
+else if(d.act==='rndAll'){mut(()=>{rndHead();for(const id in SL)rndSlot(id);rndSky()});drawBG()}
+else if(d.act==='reset'){mut(()=>{S=norm(dflt())});drawBG()}
 else if(d.act==='rt')mut(()=>Object.assign(S.s[tab],{x:0,y:0,s:1,r:0,g:0}));
 else if(d.bp)mut(()=>{const q=BGP[d.bp];S.bg.c1=q[1];S.bg.c2=q[2]});
 else if(d.bt)mut(()=>S.bg.tex=d.bt);else if(d.btint)mut(()=>S.bg.tint=d.btint);
@@ -251,7 +262,7 @@ if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;save();drawStage();if(tab==='
 $('#pb').onchange=e=>{drag=0;if(tab==='head'||e.target.type==='color')drawPanel()};
 $('#pb').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')tune=e.target.open},true);
 $('#un').onclick=undo;$('#re').onclick=redo;
-$('#rs').onclick=()=>mut(()=>{S=norm(dflt())});$('#rn').onclick=()=>mut(()=>{rndHead();for(const id in SL)rndSlot(id)});
+$('#rs').onclick=()=>{mut(()=>{S=norm(dflt())});drawBG()};$('#rn').onclick=()=>mut(()=>{rndHead();for(const id in SL)rndSlot(id)});
 $('#ra').onclick=()=>{mut(()=>{rndHead();for(const id in SL)rndSlot(id);rndSky()});drawBG()};
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const m=e.ctrlKey||e.metaKey;if(m&&e.key==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(m&&e.key==='y'){e.preventDefault();redo()}});
 $('#ex').onclick=()=>{$('#jt').value=JSON.stringify({format:'spudnik-head',version:1,...S},null,1);$('#jm').textContent='';$('#dlg').showModal()};
