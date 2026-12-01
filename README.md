@@ -1,0 +1,20 @@
+# Spudnik — Head Lab
+
+Build a potato-headed space traveller in the browser. Pick a head shape, skin, texture, eyes, brows, nose, mouth, ears, top, antenna, hat, eyewear, markings and gadgets, then dress the sky around it with real planets, moons, stars, comets, nebulae, galaxies and spacecraft.
+
+Live at https://spudnik.no13thfloor.org
+
+Single static file, no build step, no accounts, no tracking. Your head is saved in your browser (localStorage) and can be exported and imported as JSON from the Export / import button.
+
+## What it does
+
+- 15 editor tabs: Moods, Head, Eyes, Brows, Nose, Mouth, Ears, Top, Antenna, Hats, Eyewear, Markings, Gadgets, Sky, Cosmos
+- 8 head shapes, 5 procedural skin textures, 10 moods, 15 eye styles
+- 100+ cosmos objects across 12 categories, draggable on the stage, with names toggle
+- Undo / redo (Ctrl+Z / Ctrl+Shift+Z), Random head, Random everything, fine-tune placement sliders
+- View modes: Wide, Full, Face, Auto (zooms to the part being edited)
+- Export / import as `spudnik-head` JSON, version 1
+
+## Testing
+
+Tested Dec 1, 2026 before publishing: JS syntax checked, all 15 tabs exercised at 390px phone width and 1280px desktop, all 8 head shapes, all 10 moods, all 12 cosmos categories, random / undo / redo, export / import round-trip, persistence across reload, and hostile imports (garbage JSON, missing fields, unknown head shape / texture / slot / cosmos object, bad colours, huge numbers, corrupted localStorage). Zero page errors. Hostile or corrupted saved data is now sanitised back to a working head instead of blanking the page.
