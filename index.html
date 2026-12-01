@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Spudnik — Head Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--pn:#fff;--ln:#d5d9e6;--tx:#14172b;--mu:#5d6483;--ac:#6a4cff;--ch:#f1f3fa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#090b17;--pn:#12162a;--ln:#262c4d;--tx:#e8ebff;--mu:#8a93bd;--ac:#8f7bff;--ch:#1a2040;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#090b17;--pn:#12162a;--ln:#262c4d;--tx:#e8ebff;--mu:#8a93bd;--ac:#8f7bff;--ch:#1a2040;color-scheme:dark}
+*{box-sizing:border-box}html{height:100%;margin:0;overflow:hidden}
+body{position:fixed;inset:0;margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font:14px/1.35 'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+input,textarea{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--ln);background:var(--pn)}
+h1{font:700 19px 'Space Grotesk',sans-serif;letter-spacing:.07em;margin:0 auto 0 0;text-transform:uppercase}h1 b{color:var(--ac)}h1 small{font:500 12px 'Space Grotesk',sans-serif;color:var(--mu);letter-spacing:.12em;margin-left:8px}
+.b{border:1px solid var(--ln);background:var(--ch);border-radius:10px;padding:8px 12px;font-weight:600;min-height:38px}.b:disabled{opacity:.4;cursor:default}
+@media(hover:hover){.b:hover:not(:disabled){border-color:var(--ac)}.opt:hover{border-color:var(--mu)}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 450px}
+#sw{padding:10px;min-width:0;min-height:0}
+.pre{height:60px;border-radius:12px;border:2px solid var(--ln);color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 3px #000;padding:4px}.pre.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+#stw{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:#05030d}
+#bgs{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#stage{pointer-events:none}#stage [data-s]{pointer-events:auto}[data-o]{cursor:grab}
+#vm{position:absolute;top:8px;left:8px;display:flex;border-radius:10px;overflow:hidden;background:rgba(10,8,30,.74);border:1px solid #ffffff22}
+#vm button{border:0;background:none;color:#cfd3f5;padding:7px 11px;font-weight:700;font-size:12.5px;letter-spacing:.03em}#vm .on{background:var(--ac);color:#fff}
+#stage{position:absolute;inset:0;width:100%;height:100%;animation:fl 7s ease-in-out infinite;will-change:transform}
+@keyframes fl{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){#stage{animation:none}}
+aside{display:flex;border-left:1px solid var(--ln);background:var(--pn);min-height:0;min-width:0}
+#rail{display:flex;flex-direction:column;width:90px;overflow-y:auto;border-right:1px solid var(--ln);padding:6px;gap:2px;flex:none}
+#rail button{border:0;background:none;border-radius:10px;padding:7px 2px;font-size:11.5px;font-weight:600;color:var(--mu)}
+#rail i{display:block;font-style:normal;font-size:21px}#rail .on{background:var(--ch);color:var(--tx);box-shadow:inset 3px 0 var(--ac)}
+#pb{flex:1;overflow-y:auto;padding:0 14px 18px;overscroll-behavior:contain}
+.ph{position:sticky;top:0;z-index:2;background:var(--pn);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 6px}h2{margin:0;font-size:18px}
+h3{margin:16px 0 6px;font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.opt{border:2px solid var(--ln);border-radius:14px;background:radial-gradient(circle at 50% 35%,#2a2160,#0c0a1e);color:#e8ebff;padding:2px 2px 6px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.opt svg{width:100%;height:76px}.opt.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.sws,.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--ln);padding:0;position:relative;overflow:hidden;font-size:14px}
+.sw.on{outline:3px solid var(--ac);outline-offset:1px}.sw input{position:absolute;inset:-8px;opacity:0;cursor:pointer}
+.sw.cu{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.tg{border:1px solid var(--ln);background:var(--ch);border-radius:999px;padding:7px 13px;font-weight:600}.tg.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sl{display:grid;grid-template-columns:86px 1fr 40px;align-items:center;gap:8px;margin:6px 0}input[type=range]{width:100%;accent-color:var(--ac)}
+details{margin-top:16px;border:1px solid var(--ln);border-radius:12px;padding:2px 12px 10px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+.tx{width:100%;font:inherit;color:inherit;background:var(--ch);border:1px solid var(--ln);border-radius:8px;padding:8px}
+dialog{width:min(560px,92vw);background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:14px}dialog textarea{height:200px;font:12px monospace}.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@media(max-width:900px){.lb,h1 small{display:none}#vm button{padding:6px 9px;font-size:12px}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,10fr) minmax(0,11fr)}#sw{padding:6px}
+aside{border-left:0;border-top:1px solid var(--ln);flex-direction:column;border-radius:16px 16px 0 0;box-shadow:0 -6px 18px #0002}
+#rail{flex-direction:row;width:auto;border-right:0;border-bottom:1px solid var(--ln);overflow-x:auto;overflow-y:hidden;padding:4px 6px;scrollbar-width:none}
+#rail button{flex:0 0 auto;min-width:62px;padding:5px 2px}#rail i{font-size:20px}#rail .on{box-shadow:inset 0 -3px var(--ac)}
+#pb{padding:0 12px 18px}header{padding:6px 10px;gap:6px}h1{font-size:14px}.b{padding:8px 8px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.sw{width:38px;height:38px}.tg{padding:9px 14px}.tx{font-size:16px;padding:10px}input[type=range]{height:32px}dialog textarea{font-size:16px}}
+@media(max-width:900px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 48%;grid-template-rows:minmax(0,1fr)}aside{border-top:0;border-left:1px solid var(--ln);border-radius:0;flex-direction:row}#rail{flex-direction:column;width:66px;border-bottom:0;border-right:1px solid var(--ln);overflow-x:hidden;overflow-y:auto}#rail button{min-width:0}#rail .on{box-shadow:inset 3px 0 var(--ac)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="hlg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="scl" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef0fa"/><stop offset="1" stop-color="#a9b0cc"/></radialGradient>
+<radialGradient id="vol" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#0a0820" stop-opacity="0"/><stop offset="1" stop-color="#0a0820" stop-opacity=".62"/></radialGradient>
+<radialGradient id="rim" cx=".4" cy=".35" r=".78"><stop offset=".7" stop-color="#7fd0ff" stop-opacity="0"/><stop offset="1" stop-color="#7fd0ff" stop-opacity=".55"/></radialGradient>
+<radialGradient id="bls"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".6"/><stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gls" cx=".4" cy=".3" r=".9"><stop offset=".6" stop-color="#bfe6ff" stop-opacity=".07"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".32"/></radialGradient>
+<g id="tx"></g></defs></svg>
+<header><h1><b>Spud</b>nik<small>Head Lab</small></h1><button class="b" id="un" aria-label="Undo">↶<span class="lb"> Undo</span></button><button class="b" id="re" aria-label="Redo">↷<span class="lb"> Redo</span></button><button class="b" id="rs" aria-label="Reset">⟲<span class="lb"> Reset</span></button><button class="b" id="rn" aria-label="Random head">🎲<span class="lb"> Random head</span></button><button class="b" id="ra" aria-label="Random everything">🌠<span class="lb"> Random everything</span></button><button class="b" id="ex" aria-label="Export or import">⇪<span class="lb"> Export / import</span></button></header>
+<main><section id="sw"><div id="stw"><svg id="bgs" xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="-300 -330 600 660"></svg><div id="vm"><button data-m="wide" title="See the whole sky">Wide</button><button data-m="full" title="Whole head">Full</button><button data-m="face" title="Face close-up">Face</button><button data-m="auto" class="on" title="Zooms to the part you are editing. Tap its tab again to zoom out.">Auto</button></div></div></section><aside><nav id="rail"></nav><div id="pb"></div></aside></main>
+<dialog id="dlg"><h2>Export / import</h2><p>Copy this JSON to keep your head. To restore one, paste it here and press Load.</p><textarea class="tx" id="jt"></textarea><div class="row"><button class="b" id="jc">Copy</button><button class="b" id="jl">Load pasted JSON</button><button class="b" id="jx">Close</button></div><p id="jm"></p></dialog>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],INK='#1a1230';
+const sh=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a)).toString(16).padStart(2,'0');return'#'+f(n>>16)+f((n>>8)&255)+f(n&255)};
+let DF,HC='#d9a566';
+const lit=c=>{const id='l'+c.slice(1);if(!DF.has(id))DF.set(id,`<radialGradient id="${id}" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="${sh(c,85)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${sh(c,-85)}"/></radialGradient>`);return`url(#${id})`};
+const E=(x,y,rx,ry,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`,
+Pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,
+ST=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,
+HL=(x,y,r,o=.9)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.75}" fill="url(#hlg)" opacity="${o}"/>`,
+TB=(d,c,w)=>ST(d,sh(c,-45),w+4)+ST(d,c,w)+ST(d,sh(c,80),w*.25,'opacity=".5" transform="translate(-1.5 -1.5)"'),
+STAR='M0-32L9-10L32-9L14 6L20 30L0 17L-20 30L-14 6L-32-9L-9-10Z',HEART='M0 52C-72 8-46-52 0-20C46-52 72 8 0 52Z';
+/* ---------- parts: [id,name,draw(c,side,a,b),paired,meta] ---------- */
+const EY=[['round','Round',c=>E(0,0,27,29,'url(#scl)')+E(3,4,16,16,lit(c))+E(3,4,8,8,INK)+HL(-7,-9,7)+HL(9,11,3,.6),1],
+['big','Glossy',c=>E(0,0,32,38,'url(#scl)')+E(0,5,24,28,lit(c))+E(0,7,13,16,INK)+HL(-10,-9,10)+HL(9,16,4,.7),1],
+['bead','Bead',c=>E(0,0,13,15,lit('#241b3d'))+HL(-4,-5,4),1],
+['slit','Reptile',c=>E(0,0,27,25,lit(c))+E(0,0,4.5,22,INK)+HL(-9,-9,6),1],
+['comp','Compound',c=>E(0,0,30,34,lit(c))+[[-12,-12],[6,-16],[14,2],[-4,2],[-16,12],[8,16]].map(p=>E(p[0],p[1],5,5,'#fff','opacity=".2"')).join('')+HL(-10,-14,9),1],
+['lens','Lens',c=>E(0,0,31,31,lit('#3b4256'))+E(0,0,22,22,lit(c))+E(0,0,10,10,INK)+HL(-8,-9,7)+ST('M-25-8A27 27 0 0 1-8-26','#fff',3,'opacity=".5"'),1],
+['led','Screen',c=>`<rect x="-28" y="-22" width="56" height="44" rx="12" fill="#0a0e1a"/>`+E(0,0,21,16,c,'opacity=".25"')+E(0,0,11,11,c)+HL(-3,-4,5,.8),1],
+['star','Star',c=>Pa(STAR,lit(c))+HL(-6,-10,6),1],
+['spiral','Dizzy',c=>E(0,0,27,27,'url(#scl)')+ST('M0 0A4 4 0 0 1 8 0A8 8 0 0 1-8 0A12 12 0 0 1 16 0A16 16 0 0 1-16 0',INK,3),1],
+['happy','Happy',c=>ST('M-24 8Q0-24 24 8',INK,9),1],
+['x','X-eyes',c=>ST('M-18-18L18 18M18-18L-18 18',INK,9),1],
+['heart','Heart',c=>`<g transform="scale(.58) translate(0 -4)">${Pa(HEART,lit(c))}</g>`+HL(-8,-8,5),1],
+['sleepy','Sleepy',c=>E(0,0,27,29,'url(#scl)')+E(3,6,16,16,lit(c))+E(3,6,8,8,INK)+Pa('M-30 2H30Q30-34 0-34Q-30-34-30 2Z',lit(HC))+ST('M-28 2H28',sh(HC,-60),3),1],
+['cyclops','Cyclops',c=>`<g transform="scale(1.9)">${EY[1][2](c)}</g>`],
+['triple','Triple',c=>[[0,-30],[-36,24],[36,24]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) scale(.62)">${EY[0][2](c)}</g>`).join('')]];
+const BR=[['none','None'],['arch','Arched',c=>ST('M-30 8Q0-14 30 2',c,9),1],['flat','Bold',c=>Pa('M-30-4Q0-10 30-2L30 8Q0 2-30 8Z',c),1],
+['angry','Fierce',(c,k)=>ST(`M${30*k}-12L${-30*k} 10`,c,10),1],['worry','Worried',(c,k)=>ST(`M${30*k} 8L${-30*k}-12`,c,9),1],
+['bushy','Bushy',c=>[-24,-10,4,18].map(x=>ST(`M${x} 8L${x+5}-12`,c,6)).join(''),1],
+['glow','Glow bar',c=>`<rect x="-34" y="-9" width="68" height="18" rx="9" fill="${c}" opacity=".22"/><rect x="-28" y="-4" width="56" height="8" rx="4" fill="${c}"/>`,1],
+['spike','Spike',(c,k)=>Pa(`M${-30*k} 6L${30*k}-16L${24*k} 8Z`,lit(c)),1]];
+const NO=[['none','None'],['button','Button',c=>E(0,0,19,17,lit(c))+HL(-6,-6,6)],['nub','Spud nub',c=>E(0,2,26,21,lit(c))+E(10,10,9,6,'rgba(0,0,0,.14)')+HL(-8,-7,8)],
+['long','Long',c=>Pa('M-10-30Q-18 10-22 24Q0 36 22 24Q18 10 10-30Z',lit(c))+E(-9,24,6,4,'rgba(0,0,0,.4)')+E(9,24,6,4,'rgba(0,0,0,.4)')+HL(-4,-8,6)],
+['point','Pointed',c=>Pa('M0-26L26 22Q0 32-26 22Z',lit(c))+HL(-5,2,6)],['snout','Snout',c=>E(0,0,34,24,lit(c))+E(-12,2,6,9,INK)+E(12,2,6,9,INK)+HL(-12,-10,9)],
+['beak','Beak',c=>Pa('M-26-6Q0-20 26-6Q10 24 0 34Q-10 24-26-6Z',lit(c))+ST('M-16 4Q0 10 16 4','#000',3,'opacity=".3"')+HL(-8,-6,6)],
+['slits','Slits',c=>ST('M-14-6L-8 12',INK,6)+ST('M14-6L8 12',INK,6)],['trunk','Trunk',c=>TB('M0-24Q-22 20-2 40Q8 50 24 38',c,22)]];
+const MO=[['smile','Smile',c=>ST('M-48-6Q0 40 48-6',INK,8)+ST('M-52-10L-46-2M52-10L46-2',INK,6)],
+['grin','Grin',c=>Pa('M-56-8Q0 56 56-8Q0 8-56-8Z','#2a0f26')+Pa('M-50-6Q0 10 50-6L46 8Q0 22-46 8Z','#f7f4ff')+ST('M-56-8Q0 56 56-8Q0 8-56-8Z',INK,5)],
+['open','Open',c=>E(0,10,34,30,'#2a0f26')+E(0,28,21,12,lit(c))+Pa('M-28-8Q0 6 28-8L24 2Q0 12-24 2Z','#f7f4ff')],
+['tongue','Tongue',c=>ST('M-46-6Q0 30 46-6',INK,8)+Pa('M-16 14Q-18 46 0 48Q18 46 16 14Z',lit(c))+ST('M0 18V34','#000',3,'opacity=".25"')],
+['fangs','Fangs',c=>ST('M-46-6Q0 30 46-6',INK,8)+Pa('M-30 6L-24 32L-16 12Z','#fff')+Pa('M30 6L24 32L16 12Z','#fff')],
+['o','Oh!',c=>E(0,8,17,23,'#2a0f26')+E(0,20,9,7,lit(c))],['flat','Flat',c=>ST('M-34 6H34',INK,8)],['smirk','Smirk',c=>ST('M-36 14Q10 12 40-14',INK,8)+ST('M44-18L38-10',INK,6)],
+['grille','Vent',c=>`<rect x="-42" y="-14" width="84" height="40" rx="10" fill="#1a1f33"/>`+[-28,-14,0,14,28].map(x=>`<rect x="${x-4}" y="-8" width="8" height="28" rx="3" fill="${c}" opacity=".85"/>`).join('')],
+['mand','Mandibles',c=>Pa('M-12-4Q-50-6-52 30Q-30 22-8 12Z',lit(c))+Pa('M12-4Q50-6 52 30Q30 22 8 12Z',lit(c))+ST('M-8 4Q0 10 8 4',INK,5)],
+['wavy','Wavy',c=>ST('M-48 6Q-36-8-24 6T0 6T24 6T48 6',INK,8)]];
+const EA=[['none','None'],['round','Round',(c,k)=>E(14*k,0,22,30,lit(c))+E(16*k,2,11,18,sh(c,-45),'opacity=".55"'),1],
+['elf','Pointed',(c,k)=>Pa(`M0-18Q${50*k}-60 ${80*k}-48Q${58*k}-4 ${10*k} 26Z`,lit(c))+Pa(`M${6*k}-8Q${40*k}-34 ${62*k}-36Q${46*k}-6 ${8*k} 12Z`,sh(c,-45),'opacity=".5"'),1],
+['big','Big',(c,k)=>E(26*k,0,36,46,lit(c))+E(28*k,2,20,30,sh(c,-45),'opacity=".5"'),1],
+['fin','Fin',(c,k)=>Pa(`M0-30Q${70*k}-70 ${72*k} 10Q${44*k} 26 0 30Z`,lit(c))+[-16,0,16].map(y=>ST(`M${4*k} ${y}L${56*k} ${y-8}`,sh(c,-60),3,'opacity=".6"')).join(''),1],
+['bolt','Bolt',(c,k)=>`<rect x="${k>0?0:-30}" y="-14" width="30" height="28" rx="6" fill="${lit('#8d96ad')}"/>`+E(30*k,0,14,14,lit('#aab3c8'))+ST(`M${24*k}-6L${36*k} 6M${36*k}-6L${24*k} 6`,'#4a5270',3),1],
+['cat','Cat',(c,k)=>Pa(`M${-30*k} 10L${-14*k}-70L${30*k}-8Z`,lit(c))+Pa(`M${-18*k}-2L${-12*k}-48L${12*k}-10Z`,'#ff9db8','opacity=".7"'),1,{fy:-.78,fg:.5}],
+['bunny','Bunny',(c,k)=>E(0,-62,17,64,lit(c))+E(0,-60,8,48,'#ff9db8','opacity=".55"'),1,{fy:-.8,fg:.42}]];
+const TP=[['none','None'],['tuft','Tuft',c=>[[-24,-34,-12],[0,-6,-50],[24,-34,-12]].map(p=>TB(`M${p[0]} 6Q${p[0]-14}-30 ${p[0]+p[1]/2}-${44+Math.abs(p[2])/2}`,c,13)).join('')],
+['spikes','Spikes',c=>[[-52,-50],[-26,-72],[0,-84],[26,-72],[52,-50]].map(p=>Pa(`M${p[0]-16} 10L${p[0]} ${p[1]}L${p[0]+16} 10Z`,lit(c))).join('')],
+['mohawk','Mohawk',c=>Pa('M-60 10Q-52-30-38-14Q-32-56-14-26Q-4-74 8-28Q22-62 30-20Q46-40 54 12Z',lit(c))],
+['curls','Curls',c=>[-44,-16,14,44].map((x,i)=>E(x,-(i%3?10:22),22+(i%2)*6,22+(i%2)*6,lit(c))).join('')],
+['sprout','Sprouts',c=>TB('M-14 8Q-24-40-6-72',c,8)+E(-6,-78,17,9,lit(c),'transform="rotate(-35 -6 -78)"')+TB('M16 8Q30-30 14-58',c,8)+E(20,-64,15,8,lit(c),'transform="rotate(40 20 -64)"')],
+['flame','Flame',c=>Pa('M-44 10Q-56-30-26-58Q-28-22-8-36Q-12-76 6-90Q10-44 32-52Q24-24 48-4Z',lit(c))]];
+const AN=[['none','None'],['one','Orb',c=>TB('M0 6Q-6-40 6-70','#9aa3b8',6)+E(6,-82,26,26,c,'opacity=".18"')+E(6,-82,15,15,lit(c))+HL(1,-87,5)],
+['twin','Twin',(c,k)=>TB(`M0 6Q${-8*k}-40 ${14*k}-66`,'#9aa3b8',5)+E(14*k,-76,17,17,c,'opacity=".18"')+E(14*k,-76,11,11,lit(c))+HL(11*k,-80,4),1],
+['coil','Coil',c=>ST('M0 6C-24-2 24-10 0-18S-24-34 0-42S24-58 0-66','#9aa3b8',5)+E(0,-76,13,13,lit(c))+HL(-4,-80,4)],
+['dish','Dish',c=>TB('M0 6L0-44','#9aa3b8',5)+Pa('M-32-52Q0-26 32-52Q0-72-32-52Z',lit('#cfd6e8'))+E(0,-56,4,4,c)],
+['zap','Zap',c=>Pa('M2 10L-12-26H0L-8-64L12-18H0Z',lit(c))]];
+const HT=[['none','None'],['top','Top hat',c=>E(0,6,70,16,lit(c))+Pa('M-44 6L-40-70Q0-80 40-70L44 6Q0 16-44 6Z',lit(c))+Pa('M-43-14Q0-6 43-14L44 0Q0 8-44 0Z',sh(c,70))],
+['wiz','Wizard',c=>E(0,8,72,16,lit(c))+Pa('M-46 6L-10-124Q16-70 46 6Q0 20-46 6Z',lit(c))+`<g transform="translate(0 -36) scale(.5)">${Pa(STAR,lit('#ffd23f'))}</g>`],
+['crown','Crown',c=>Pa('M-46 6L-52-50L-26-22L0-62L26-22L52-50L46 6Q0 18-46 6Z',lit(c))+E(-28,-6,6,6,lit('#ff4f7b'))+E(0,-8,6,6,lit('#4fe3ff'))+E(28,-6,6,6,lit('#ff4f7b'))],
+['prop','Propeller',c=>Pa('M-48 6Q-46-48 0-52Q46-48 48 6Q0 18-48 6Z',lit(c))+Pa('M0-62L-60-70Q-62-56 0-58Z',lit('#ff5ca8'))+Pa('M0-62L60-70Q62-56 0-58Z',lit('#4fe3ff'))+E(0,-60,5,5,lit('#ddd'))],
+['halo','Halo',c=>E(0,-40,52,13,'none',`stroke="${c}" stroke-width="18" opacity=".25"`)+E(0,-40,52,13,'none',`stroke="${c}" stroke-width="8"`)],
+['bean','Beanie',c=>Pa('M-50 8Q-50-52 0-54Q50-52 50 8Q0 20-50 8Z',lit(c))+Pa('M-52 0Q0 14 52 0L52 14Q0 28-52 14Z',lit(sh(c,-30)))+E(0,-58,13,13,lit(sh(c,60)))],
+['bowl','Bowler',c=>E(0,6,66,14,lit(c))+Pa('M-42 6Q-44-50 0-52Q44-50 42 6Q0 16-42 6Z',lit(c))+Pa('M-42-6Q0 4 42-6L42 4Q0 14-42 4Z',sh(c,-40))],
+['fez','Fez',c=>Pa('M-40 6L-32-46Q0-54 32-46L40 6Q0 16-40 6Z',lit(c))+ST('M0-50Q26-56 32-28','#ffd23f',4)],
+['helmet','Space helmet',(c,k,a,b)=>E(0,0,a*1.12,b*1.1,'url(#gls)')+ST(`M${-a*.85} ${-b*.55}A${a*1.1} ${b*1.08} 0 0 1 ${-a*.3} ${-b*1.02}`,'#fff',10,'opacity=".5"')+`<rect x="${-a*.78}" y="${b*.8}" width="${a*1.56}" height="40" rx="20" fill="${lit(c)}"/>`+E(0,b*.8+20,a*.5,4,'#fff','opacity=".3"'),0,{fy:0,k:1}]];
+const EW=[['none','None'],['specs','Specs',c=>[-1,1].map(k=>`<circle cx="${75*k}" cy="0" r="56" fill="url(#gls)" stroke="${c}" stroke-width="8"/>`+ST(`M${75*k-34}-34A44 44 0 0 1 ${75*k+6}-50`,'#fff',5,'opacity=".6"')).join('')+ST('M-20-6Q0-20 20-6',c,8)+ST('M-131-6L-160-16M131-6L160-16',c,7)],
+['shades','Shades',c=>[-1,1].map(k=>Pa(`M${75*k-62}-34H${75*k+62}Q${75*k+60} 44 ${75*k} 50Q${75*k-60} 44 ${75*k-62}-34Z`,'#0f1330')+Pa(`M${75*k-50}-26H${75*k-8}L${75*k-30} 20Z`,'#fff','opacity=".18"')).join('')+ST('M-14-26H14',c,8)+ST('M-140-26L-162-30M140-26L162-30',c,7)],
+['gogg','Goggles',c=>Pa('M-152-42Q0-62 152-42L148 32Q0 54-148 32Z',lit(c))+[-1,1].map(k=>`<circle cx="${75*k}" cy="0" r="52" fill="rgba(90,230,255,.3)" stroke="${sh(c,-60)}" stroke-width="10"/>`+ST(`M${75*k-30}-30A40 40 0 0 1 ${75*k+4}-40`,'#fff',5,'opacity=".6"')).join('')],
+['visor','Visor',c=>Pa('M-150-44Q0-70 150-44L138 40Q0 62-138 40Z','rgba(70,220,255,.4)')+ST('M-150-44Q0-70 150-44L138 40Q0 62-138 40Z',c,7)+Pa('M-120-30Q-40-48 0-44L-30 30Q-80 40-120 30Z','#fff','opacity=".16"')],
+['mono','Monocle',c=>`<circle cx="75" cy="0" r="58" fill="url(#gls)" stroke="${c}" stroke-width="8"/>`+ST('M110 50Q120 110 70 130',c,3)],
+['3d','3D',c=>`<rect x="-142" y="-34" width="124" height="80" rx="10" fill="rgba(255,60,60,.5)" stroke="${c}" stroke-width="7"/><rect x="18" y="-34" width="124" height="80" rx="10" fill="rgba(60,220,255,.5)" stroke="${c}" stroke-width="7"/>`],
+['hearts','Hearts',c=>[-1,1].map(k=>`<g transform="translate(${75*k} -6) scale(1.05)">${Pa(HEART,'rgba(255,80,140,.6)',`stroke="${c}" stroke-width="6"`)}</g>`).join('')]];
+const MK=[['frk','Freckles',c=>[[-96,36],[-80,50],[-66,34],[-104,54],[66,34],[80,50],[96,36],[104,54],[-52,52],[52,52]].map(p=>E(p[0],p[1],4.5,4,'#8a4b25','opacity=".55"')).join('')],
+['blush','Blush',c=>E(-100,56,38,22,'url(#bls)')+E(100,56,38,22,'url(#bls)')],
+['scar','Scar',c=>ST('M-108-36L-70 52','#f6e5d4',6,'opacity=".8"')+[-14,6,26].map(y=>ST(`M${-96+y*.4} ${y}l16 4`,'#c9a68f',3)).join('')],
+['paint','War paint',c=>[0,16,32].map(i=>ST(`M${-118+i*.3} ${22+i}L-70 ${34+i}`,c,7)+ST(`M${118-i*.3} ${22+i}L70 ${34+i}`,c,7)).join('')],
+['circuit','Circuit',c=>[ST('M60-110H100L124-80V-30H150',c,9,'opacity=".25"'),ST('M60-110H100L124-80V-30H150',c,3),E(150,-30,6,6,c),E(60,-110,5,5,c),ST('M-120 60H-90L-70 82',c,3),E(-70,82,5,5,c)].join('')],
+['stars','Star stickers',c=>[[-98,52],[98,52]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) scale(.5)">${Pa(STAR,lit(c))}</g>`).join('')],
+['tear','Tear',c=>Pa('M-76 22Q-92 54-76 68Q-60 54-76 22Z','rgba(130,205,255,.85)')+HL(-79,48,4)],
+['bandage','Bandage',c=>`<g transform="rotate(-24 40 -100)"><rect x="8" y="-114" width="68" height="28" rx="7" fill="#f2cfa0"/><rect x="34" y="-114" width="16" height="28" fill="#e9b983"/></g>`]];
+const GA=[['gem','Third eye',c=>E(0,-8,34,38,c,'opacity=".18"')+E(0,-8,17,22,lit(c))+HL(-5,-16,6),0,{fy:-.55}],
+['phones','Headphones',(c,k,a,b)=>ST(`M${-a*1.02} ${-b*.05}C${-a*1.1} ${-b*1.4} ${a*1.1} ${-b*1.4} ${a*1.02} ${-b*.05}`,sh(c,-50),20)+ST(`M${-a*1.02} ${-b*.05}C${-a*1.1} ${-b*1.4} ${a*1.1} ${-b*1.4} ${a*1.02} ${-b*.05}`,c,13)+[-1,1].map(s=>`<rect x="${s*a*1.02-24}" y="-46" width="48" height="92" rx="22" fill="${lit(sh(c,-25))}"/>`+E(s*a*1.02,0,12,30,lit(c))).join('')],
+['plate','Cyber plate',c=>Pa('M-146-52Q-76-76-14-44L-26 46Q-86 72-146 34Z',lit('#8d96ad'))+[[-130,-34],[-30,-30],[-42,38],[-130,20]].map(p=>E(p[0],p[1],5,5,lit('#cfd6e8'))).join('')+ST('M-126-6H-40',c,4)+ST('M-126-6H-40',c,10,'opacity=".25"'),0,{fy:-.1}],
+['planet','Planet',(c,k,a,b)=>`<g transform="translate(${a*.92} ${-b*.82})">`+E(0,0,30,30,lit(c))+HL(-9,-10,10)+E(0,0,54,13,'none','stroke="#fff" stroke-width="5" opacity=".7" transform="rotate(-22)"')+'</g>',0,{fy:0}],
+['horns','Horns',c=>[-1,1].map(k=>Pa(`M${-34*k} 6Q${-92*k} 0 ${-72*k}-84Q${-54*k}-34 ${-14*k}-6Z`,lit(c))).join(''),0,{fy:-.82}],
+['spark','Sparkles',(c,k,a,b)=>[[-a*1.15,-b*.7,.4],[a*1.2,b*.2,.32],[-a*1.05,b*.5,.26],[a*.6,-b*1.15,.3]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]})">${Pa(STAR,lit(c))}</g>`).join(''),0,{fy:0}]];
+/* ---------- structure: every slot = anchor + options + palette + tweaks ---------- */
+const SL={ears:{n:'Ears',i:'👂',back:1,fy:-.05,fg:.96,k:1.3,pal:'sk',skin:1,cr:[540,230,-.05],o:EA},top:{n:'Top',i:'🌱',back:1,fy:-.93,k:1.5,pal:'vv',cr:[330,240,-.95],o:TP},
+antenna:{n:'Antenna',i:'📡',back:1,fy:-.93,gap:34,k:1.3,pal:'vv',cr:[280,280,-.98],o:AN},marks:{n:'Markings',i:'🎨',multi:1,fy:0,pal:'vv',cr:[460,320,.08],o:MK},
+nose:{n:'Nose',i:'👃',fy:.12,k:1.4,pal:'sk',skin:1,cr:[170,140,.12],o:NO},mouth:{n:'Mouth',i:'👄',fy:.42,k:1.5,pal:'vv',cr:[230,160,.42],o:MO},
+eyes:{n:'Eyes',i:'👁️',fy:-.1,gap:50,k:1.5,pal:'vv',cr:[330,170,-.1],o:EY},brows:{n:'Brows',i:'🤨',fy:-.32,gap:50,k:1.4,pal:'vv',cr:[330,120,-.32],o:BR},
+eyewear:{n:'Eyewear',i:'🕶️',fy:-.1,pal:'vv',cr:[360,190,-.1],o:EW},gadgets:{n:'Gadgets',i:'🛰️',multi:1,fy:0,pal:'vv',cr:[580,580,-.05],o:GA},
+hat:{n:'Hats',i:'🎩',fy:-.8,k:1.5,pal:'vv',cr:[450,470,-.3],o:HT}};
+const SHP={potato:{n:2.3,l:.09,k:0,e:.05,w:1,h:1,nm:'Spud'},round:{n:2,l:0,k:0,e:0,w:.95,h:.95,nm:'Round'},egg:{n:2,l:0,k:0,e:.14,w:.9,h:1.06,nm:'Egg'},tall:{n:2.4,l:.03,k:1,e:0,w:.78,h:1.12,nm:'Tall'},squat:{n:2.4,l:.04,k:2,e:0,w:1.2,h:.82,nm:'Squat'},cube:{n:4.2,l:.02,k:3,e:0,w:1,h:.92,nm:'Cube'},gem:{n:1.35,l:0,k:0,e:.06,w:.95,h:1.05,nm:'Gem'},lumpy:{n:2.2,l:.17,k:2,e:-.04,w:1.05,h:.98,nm:'Lumpy'}};
+const SHL=Object.entries(SHP).map(([i,v])=>[i,v.nm]);
+const MD=[['happy','Happy',{eyes:'big',brows:'arch',mouth:'smile'}],['joy','Joy',{eyes:'happy',brows:'arch',mouth:'grin'}],['grumpy','Grumpy',{eyes:'round',brows:'angry',mouth:'flat'}],['shock','Shocked',{eyes:'round',brows:'arch',mouth:'o'}],['sly','Mischief',{eyes:'slit',brows:'angry',mouth:'smirk'}],['love','Smitten',{eyes:'heart',brows:'arch',mouth:'tongue'}],['dizzy','Dizzy',{eyes:'spiral',brows:'worry',mouth:'wavy'}],['sleepy','Sleepy',{eyes:'sleepy',brows:'flat',mouth:'flat'}],['bot','Robot',{eyes:'led',brows:'glow',mouth:'grille'}],['ko','Knocked out',{eyes:'x',brows:'worry',mouth:'open'}]];
+const TABS=['mood','head','eyes','brows','nose','mouth','ears','top','antenna','hat','eyewear','marks','gadgets','sky','cosmos'],TM={mood:['🎭','Moods'],head:['🥔','Head'],sky:['🌌','Sky'],cosmos:['🪐','Cosmos']};TABS.forEach(t=>SL[t]&&(TM[t]=[SL[t].i,SL[t].n]));
+const CR={head:[480,520,0],mood:[440,470,0]},FOC={mood:[0,-40,720],head:[0,-40,720],eyes:[0,-10,330],brows:[0,-30,330],nose:[0,10,330],mouth:[0,50,330],marks:[0,10,420],eyewear:[0,-15,320],ears:[0,-20,520],top:[0,-150,440],antenna:[0,-170,440],hat:[0,-120,500],gadgets:[0,-40,740],sky:[0,0,1400],cosmos:[0,0,1400]};
+const PAL={sk:['#d9a566','#c68642','#a8683a','#e8c07d','#8d5524','#f0d9b5','#7fd36b','#4fc3a1','#5aa9ff','#9b7bff','#e86bd6','#ff6f6f','#f2c94c','#aeb8c9'],vv:['#19d3c5','#4f9dff','#8f7bff','#ff5ca8','#ff8a3d','#ffd23f','#7ee06a','#f4f4ff','#2b2f4a','#9aa3b8','#3a2a1e','#e4577a','#ff4f4f','#b9fff0','#1d4ed8','#6b2fd1']};
+/* ---------- engine ---------- */
+function hp(sp,a,b){const N=32,P=[],f=v=>v.toFixed(1);for(let i=0;i<N;i++){const t=i/N*6.2832,c=Math.cos(t),s=Math.sin(t),m=1+sp.l*(Math.sin(3*t+sp.k)*.6+Math.sin(5*t+2*sp.k+1)*.4+Math.sin(2*t+1.7*sp.k)*.5);let x=a*Math.sign(c)*Math.abs(c)**(2/sp.n),y=b*Math.sign(s)*Math.abs(s)**(2/sp.n);x*=1+sp.e*y/b;P.push([x*m,y*m])}
+let d=`M${f(P[0][0])} ${f(P[0][1])}`;for(let i=0;i<N;i++){const p0=P[(i+N-1)%N],p1=P[i],p2=P[(i+1)%N],p3=P[(i+2)%N];d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d+'Z'}
+const dim=S=>{const sp=SHP[S.head.o];return{a:190*S.head.a*sp.w,b:210*S.head.b*sp.h}};
+function slotSVG(id,S,a,b){const sl=SL[id],st=S.s[id],ids=sl.multi?st.o:[st.o];let out='';for(const oid of ids){const op=sl.o.find(x=>x[0]===oid);if(!op||!op[2])continue;const m=op[4]||{},K=m.k||sl.k||1,fy=m.fy??sl.fy,fg=m.fg??sl.fg,g=(fg!=null?a*fg/K:sl.gap)+st.g,c=st.c==='skin'?S.head.c:st.c;
+out+=`<g data-s="${id}" transform="translate(${st.x} ${b*fy+st.y}) rotate(${st.r}) scale(${st.s*K})">`+(op[3]?`<g transform="translate(${-g} 0)">${op[2](c,-1,a,b)}</g><g transform="translate(${g} 0)">${op[2](c,1,a,b)}</g>`:op[2](c,0,a,b))+'</g>'}return out}
+function headSVG(S,lite){const H=S.head,{a,b}=dim(S),d=hp(SHP[H.o],a,b);let s=Pa(d,H.c)+Pa(d,'url(#vol)')+Pa(d,'url(#rim)');
+if(!lite&&H.tex!=='smooth'&&TX[H.tex])s+=Pa(d,`url(#tx_${H.tex})`,`style="mix-blend-mode:overlay" opacity="${H.amt}"`);
+s+=E(-a*.34,-b*.52,a*.3,b*.12,'url(#hlg)',`transform="rotate(-28 ${-a*.34} ${-b*.52})" opacity="${H.shine}"`)+E(a*.55,b*.52,a*.09,b*.04,'url(#hlg)',`opacity="${H.shine*.5}"`);return`<g data-s="head">${s}</g>`}
+function render(S,lite){DF=new Map();HC=S.head.c;const{a,b}=dim(S),p=l=>l.map(i=>slotSVG(i,S,a,b)).join('');
+const body=(lite?'':E(0,0,a*1.6,b*1.45,'url(#au)'))+p(['ears','top','antenna'])+headSVG(S,lite)+p(['marks','nose','mouth','eyes','brows','eyewear','gadgets','hat']);
+if(!lite)DF.set('au',`<radialGradient id="au"><stop offset=".3" stop-color="${S.head.c}" stop-opacity=".34"/><stop offset="1" stop-color="${S.head.c}" stop-opacity="0"/></radialGradient>`);
+return'<defs>'+[...DF.values()].join('')+'</defs>'+body}
+/* procedural bump textures: tileable noise lit into a grey overlay map */
+const TX={};
+function tex(k){if(TX[k]||k==='smooth')return;const N=320,cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d'),im=c.createImageData(N,N),Hh=new Float32Array(N*N);const cfg={bumpy:[22,22,3,0],rough:[8,8,4,0],brushed:[3,70,3,0],mottled:[3,3,4,1]}[k];if(!cfg)return;const[fx,fy,oc,md]=cfg,K=14000/Math.max(fx,fy);
+const hs=(x,y,px,py)=>{let h=((((x%px)+px)%px)*374761393+(((y%py)+py)%py)*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295},
+vn=(x,y,px,py)=>{const x0=Math.floor(x),y0=Math.floor(y),u=x-x0,v=y-y0,s=u*u*(3-2*u),t=v*v*(3-2*v),a=hs(x0,y0,px,py),b=hs(x0+1,y0,px,py),cc=hs(x0,y0+1,px,py),d=hs(x0+1,y0+1,px,py);return a+(b-a)*s+(cc-a)*t+(a-b-cc+d)*s*t};
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0,am=1,tot=0;for(let o=0;o<oc;o++){const f=1<<o;v+=am*vn(x/N*fx*f,y/N*fy*f,fx*f,fy*f);tot+=am;am/=2}Hh[y*N+x]=v/tot}
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;let g;if(md)g=128+(Hh[i]-.5)*320;else g=128-(Hh[y*N+(x+1)%N]-Hh[y*N+(x+N-1)%N]+Hh[((y+1)%N)*N+x]-Hh[((y+N-1)%N)*N+x])*K;g=Math.max(0,Math.min(255,g));im.data.set([g,g,g,255],i*4)}
+c.putImageData(im,0,0);TX[k]=cv.toDataURL();$('#tx').insertAdjacentHTML('beforeend',`<pattern id="tx_${k}" width="360" height="360" patternUnits="userSpaceOnUse"><image href="${TX[k]}" width="360" height="360"/></pattern>`)}
+/* ---------- state ---------- */
+const KEY='spudnik-v1',cp=o=>JSON.parse(JSON.stringify(o));
+const dflt=()=>({head:{o:'potato',c:'#d9a566',a:1,b:1,tex:'bumpy',amt:.6,shine:.7},s:{eyes:{o:'big',c:'#4f9dff'},brows:{o:'arch',c:'#3a2a1e'},nose:{o:'nub',c:'skin'},mouth:{o:'smile',c:'#e4577a'},ears:{o:'none',c:'skin'},top:{o:'sprout',c:'#7ee06a'},antenna:{o:'none',c:'#19d3c5'},hat:{o:'none',c:'#8f7bff'},eyewear:{o:'none',c:'#2b2f4a'},marks:{o:['blush'],c:'#ff5ca8'},gadgets:{o:[],c:'#19d3c5'}},bg:{c1:'#1b1540',c2:'#05030d',tex:'nebula',tint:'#8f7bff',amt:.55,stars:240,seed:7,names:0,objs:[{t:'moon',x:62,y:-46,s:1.1,r:0},{t:'saturn',x:-66,y:46,s:1,r:0}]}});
+const norm=S=>{if(!S||typeof S!=='object'||Array.isArray(S))S={};S.head={...dflt().head,...(S.head&&typeof S.head==='object'?S.head:{})};S.bg={...dflt().bg,...(S.bg&&typeof S.bg==='object'?S.bg:{})};if(!S.s||typeof S.s!=='object'||Array.isArray(S.s))S.s=dflt().s;const hex=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v:null,cl=(v,lo,hi,d)=>Number.isFinite(+v)?Math.max(lo,Math.min(hi,+v)):d;
+if(!SHP[S.head.o])S.head.o='potato';if(!['smooth','bumpy','rough','brushed','mottled'].includes(S.head.tex))S.head.tex='bumpy';S.head.c=hex(S.head.c)||'#d9a566';S.head.a=cl(S.head.a,.6,1.4,1);S.head.b=cl(S.head.b,.7,1.3,1);S.head.amt=cl(S.head.amt,0,1,.6);S.head.shine=cl(S.head.shine,0,1,.7);
+S.bg.c1=hex(S.bg.c1)||'#1b1540';S.bg.c2=hex(S.bg.c2)||'#05030d';S.bg.tint=hex(S.bg.tint)||'#8f7bff';if(!['none','nebula','galaxy','dust'].includes(S.bg.tex))S.bg.tex='nebula';S.bg.amt=cl(S.bg.amt,0,1,.55);S.bg.stars=Math.round(cl(S.bg.stars,0,600,240));S.bg.seed=Number.isFinite(+S.bg.seed)?+S.bg.seed:7;S.bg.names=S.bg.names?1:0;
+S.bg.objs=(Array.isArray(S.bg.objs)?S.bg.objs:[]).filter(o=>o&&typeof o==='object'&&typeof o.t==='string').map(o=>({t:o.t,x:cl(o.x,-130,130,0),y:cl(o.y,-130,130,0),s:cl(o.s,.3,3.5,1.2),r:cl(o.r,-180,180,0),c:hex(o.c)||undefined}));
+for(const id in SL){let st=S.s[id];if(!st||typeof st!=='object'||Array.isArray(st))st=S.s[id]={};Object.entries({o:SL[id].multi?[]:'none',c:'#19d3c5',x:0,y:0,s:1,r:0,g:0}).forEach(([k,v])=>{if(st[k]===undefined)st[k]=v});const known=SL[id].o.map(o=>o[0]);if(SL[id].multi)st.o=(Array.isArray(st.o)?st.o:[]).filter(v=>known.includes(v));else if(!known.includes(st.o))st.o='none';if(st.c!=='skin')st.c=hex(st.c)||'#19d3c5';st.x=cl(st.x,-120,120,0);st.y=cl(st.y,-120,120,0);st.s=cl(st.s,.4,2.2,1);st.r=cl(st.r,-60,60,0);st.g=cl(st.g,-60,90,0)}return S};
+let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=norm(dflt())}
+let tab='mood',hist=[],fut=[],drag=0,tune=0,VB=[0,0,600],raf0,pend=0;
+const snap=()=>JSON.stringify(S),save=()=>{try{localStorage.setItem(KEY,snap())}catch(e){}};
+function setState(j){S=norm(JSON.parse(j));drawStage();drawBG();drawRail();drawPanel();btns();save()}
+const undo=()=>{if(hist.length){fut.push(snap());setState(hist.pop())}},redo=()=>{if(fut.length){hist.push(snap());setState(fut.pop())}};
+const push=()=>{hist.push(snap());if(hist.length>60)hist.shift();fut=[]};
+function mut(fn,fast){push();fn();save();drawStage();if(tab==='sky'||tab==='cosmos')drawBG();fast?refreshOn():drawPanel();btns()}
+const btns=()=>{$('#un').disabled=!hist.length;$('#re').disabled=!fut.length};
+function rndSlot(id){const sl=SL[id],st=S.s[id];st.x=st.y=st.r=st.g=0;st.s=1;const NP={brows:.12,nose:.05,ears:.35,top:.4,antenna:.5,hat:.55,eyewear:.5};if(sl.multi)st.o=sl.o.filter(()=>Math.random()<.25).map(o=>o[0]);else st.o=Math.random()<(NP[id]||0)?'none':pick(sl.o.filter(o=>o[0]!=='none'))[0];st.c=sl.skin&&Math.random()<.6?'skin':pick(PAL[sl.pal])}
+function rndHead(){const H=S.head;H.o=pick(SHL)[0];H.c=pick(PAL.sk);H.tex=pick(['smooth','bumpy','rough','brushed','mottled']);H.a=+(.85+Math.random()*.3).toFixed(2);H.b=+(.9+Math.random()*.2).toFixed(2)}
+const mood=m=>{const o=MD.find(x=>x[0]===m)[2];for(const k in o)S.s[k].o=o[k]};
+/* ---------- stage view ---------- */
+
+function drawStage(){tex(S.head.tex);$('#stage').innerHTML=render(S,0)}
+/* ---------- panel ---------- */
+const thumb=(t,oid)=>{const T=cp(S);if(t==='head')T.head.o=oid;else if(t==='mood'){const o=MD.find(x=>x[0]===oid)[2];for(const k in o)T.s[k].o=o[k]}else T.s[t].o=SL[t].multi?[oid]:oid;const b=210*T.head.b*SHP[T.head.o].h,[w,h,f]=CR[t]||SL[t].cr;return`<svg viewBox="${-w/2} ${b*f-h/2} ${w} ${h}">${render(T,1)}</svg>`};
+const isOn=v=>tab==='head'?S.head.o===v:tab==='mood'?false:SL[tab].multi?S.s[tab].o.includes(v):S.s[tab].o===v;
+const refreshOn=()=>document.querySelectorAll('#pb .opt').forEach(b=>b.classList.toggle('on',isOn(b.dataset.v)));
+const grid=items=>`<div class="grid">`+items.map(o=>`<button class="opt${isOn(o[0])?' on':''}" data-v="${o[0]}">${thumb(tab,o[0])}<span>${o[1]}</span></button>`).join('')+'</div>';
+const sld=(w,k,l,mn,mx,stp,v)=>`<label class="sl">${l}<input type="range" data-w="${w}" data-k="${k}" min="${mn}" max="${mx}" step="${stp}" value="${v}"><b>${(+v).toFixed(stp<1?2:0)}</b></label>`;
+function drawPanel(){let h=`<div class="ph"><h2>${TM[tab][1]}</h2><button class="b" data-act="rnd">🎲 Surprise me</button></div>`;
+if(tab==='mood')h+=grid(MD);else if(tab==='sky')h+=skyH();else if(tab==='cosmos')h+=cosH();
+else if(tab==='head'){const H=S.head;h+=grid(SHL)+`<h3>Skin</h3><div class="sws">`+PAL.sk.map(v=>`<button class="sw${H.c===v?' on':''}" data-hc="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`<label class="sw cu"><input type="color" data-hci value="${H.c}" aria-label="Custom colour"></label></div><h3>Texture</h3><div class="tgs">`+['smooth','bumpy','rough','brushed','mottled'].map(t=>`<button class="tg${H.tex===t?' on':''}" data-tex="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')+'</div><h3>Shape &amp; finish</h3>'+sld('head','a','Width',.6,1.4,.01,H.a)+sld('head','b','Height',.7,1.3,.01,H.b)+sld('head','amt','Texture depth',0,1,.01,H.amt)+sld('head','shine','Shine',0,1,.01,H.shine)}
+else{const sl=SL[tab],st=S.s[tab],op=sl.o.find(x=>x[0]===st.o);h+=grid(sl.o)+`<h3>Colour</h3><div class="sws">`+(sl.skin?`<button class="sw${st.c==='skin'?' on':''}" data-c="skin" style="background:${S.head.c}" title="Match head" aria-label="Match head">⌂</button>`:'')+PAL[sl.pal].map(v=>`<button class="sw${st.c===v?' on':''}" data-c="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`<label class="sw cu"><input type="color" data-ci value="${st.c==='skin'?S.head.c:st.c}" aria-label="Custom colour"></label></div>`+
+`<details${tune?' open':''}><summary>Fine-tune placement</summary>`+sld(tab,'x','Left / right',-120,120,1,st.x)+sld(tab,'y','Up / down',-120,120,1,st.y)+sld(tab,'s','Size',.4,2.2,.01,st.s)+sld(tab,'r','Tilt',-60,60,1,st.r)+(op&&op[3]?sld(tab,'g','Spacing',-60,90,1,st.g):'')+`<button class="b" data-act="rt">Reset placement</button></details>`}
+const pb=$('#pb'),y=pb.scrollTop;pb.innerHTML=h;pb.scrollTop=y}
+function drawRail(){const r=$('#rail'),x=r.scrollLeft,y=r.scrollTop;r.innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}"><i>${TM[t][0]}</i>${TM[t][1]}</button>`).join('');r.scrollLeft=x;r.scrollTop=y}
+/* ---------- events ---------- */
+function goTab(t,fresh){const same=t===tab;tab=t;focused=same?!focused:true;drawRail();drawPanel();drawBG();if(fresh&&!same)$('#pb').scrollTop=0;setView(true);const a=$('#rail .on');a&&a.scrollIntoView({inline:'center',block:'nearest'})}
+$('#rail').onclick=e=>{const b=e.target.closest('[data-t]');if(b)goTab(b.dataset.t,1)};
+$('#stage').onclick=e=>{const g=e.target.closest('[data-s]');if(g)goTab(g.dataset.s,1)};
+$('#pb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.act==='rnd')mut(()=>tab==='mood'?mood(pick(MD)[0]):tab==='head'?rndHead():tab==='sky'||tab==='cosmos'?rndSky():rndSlot(tab));
+else if(d.act==='rt')mut(()=>Object.assign(S.s[tab],{x:0,y:0,s:1,r:0,g:0}));
+else if(d.bp)mut(()=>{const q=BGP[d.bp];S.bg.c1=q[1];S.bg.c2=q[2]});
+else if(d.bt)mut(()=>S.bg.tex=d.bt);else if(d.btint)mut(()=>S.bg.tint=d.btint);
+else if(d.act==='shuf')mut(()=>S.bg.seed=Math.random()*1e6|0);else if(d.act==='names')mut(()=>S.bg.names=S.bg.names?0:1);
+else if(d.cat){ccat=d.cat;drawPanel()}
+else if(d.oi!==undefined){selO=+d.oi;drawBG();drawPanel()}
+else if(d.act==='del')mut(()=>{S.bg.objs.splice(selO,1);selO=Math.max(0,Math.min(selO,S.bg.objs.length-1))});
+else if(d.act==='clr')mut(()=>{S.bg.objs=[];selO=0});
+else if(d.oc)mut(()=>{S.bg.objs[selO].c=d.oc});
+else if(d.add)mut(()=>{S.bg.objs.push(newObj(d.add));selO=S.bg.objs.length-1});
+else if(d.v!==undefined)mut(()=>{if(tab==='head')S.head.o=d.v;else if(tab==='mood')mood(d.v);else{const st=S.s[tab];if(SL[tab].multi){const i=st.o.indexOf(d.v);i<0?st.o.push(d.v):st.o.splice(i,1)}else st.o=d.v}},1);
+else if(d.c)mut(()=>S.s[tab].c=d.c);else if(d.hc)mut(()=>S.head.c=d.hc);else if(d.tex)mut(()=>S.head.tex=d.tex)};
+$('#pb').oninput=e=>{const t=e.target,d=t.dataset;if(!(d.k||d.bc||d.ci!==undefined||d.hci!==undefined))return;if(!drag){push();drag=1;btns()}
+if(d.k){(d.w==='head'?S.head:d.w==='bg'?S.bg:d.w==='obj'?S.bg.objs[selO]:S.s[d.w])[d.k]=+t.value;t.nextElementSibling.textContent=(+t.value).toFixed(+t.step<1?2:0)}else if(d.bc)S.bg[d.bc]=t.value;else if(d.ci!==undefined)S.s[tab].c=t.value;else S.head.c=t.value;
+if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;save();drawStage();if(tab==='sky'||tab==='cosmos')drawBG()})}};
+$('#pb').onchange=e=>{drag=0;if(tab==='head'||e.target.type==='color')drawPanel()};
+$('#pb').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')tune=e.target.open},true);
+$('#un').onclick=undo;$('#re').onclick=redo;
+$('#rs').onclick=()=>mut(()=>{S=norm(dflt())});$('#rn').onclick=()=>mut(()=>{rndHead();for(const id in SL)rndSlot(id)});
+$('#ra').onclick=()=>{mut(()=>{rndHead();for(const id in SL)rndSlot(id);rndSky()});drawBG()};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const m=e.ctrlKey||e.metaKey;if(m&&e.key==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(m&&e.key==='y'){e.preventDefault();redo()}});
+$('#ex').onclick=()=>{$('#jt').value=JSON.stringify({format:'spudnik-head',version:1,...S},null,1);$('#jm').textContent='';$('#dlg').showModal()};
+$('#jx').onclick=()=>$('#dlg').close();
+$('#jc').onclick=async()=>{const t=$('#jt');t.select();try{await navigator.clipboard.writeText(t.value);$('#jm').textContent='Copied.'}catch(e){document.execCommand('copy');$('#jm').textContent='Selected. Press Ctrl+C or Cmd+C to copy.'}};
+$('#jl').onclick=()=>{try{const o=JSON.parse($('#jt').value);if(!o.head||!o.s)throw 0;push();setState(JSON.stringify(o));$('#jm').textContent='';$('#dlg').close()}catch(e){$('#jm').textContent='That JSON isn’t a saved head from this lab.'}};
+/* ---------- cosmos: sky colours, textures, stars and real objects ---------- */
+let mode='auto',focused=true,asp=1,selO=0,ccat='planet';
+const BGP={deep:['Deep space','#1b1540','#05030d'],violet:['Violet nebula','#43217d','#0a0520'],dusk:['Mars dusk','#8a3f2c','#150812'],teal:['Aurora teal','#115a6b','#03121a'],dawn:['Cosmic dawn','#a2518f','#1b1240'],ocean:['Deep blue','#123b8c','#030a1f'],void:['The void','#14141f','#000000']};
+const CATS=[['planet','Planets'],['moon','Moons'],['rock','Asteroids & dwarfs'],['star','Stars'],['spark','Sparkles'],['comet','Comets'],['meteor','Meteors'],['neb','Nebulae & clusters'],['gal','Galaxies'],['ext','Extreme space'],['craft','Spacecraft'],['const','Constellations']];
+const CL=(id,sh_)=>{DF.set('cp'+id,`<clipPath id="cp${id}">${sh_}</clipPath>`);return`url(#cp${id})`},
+RG=(id,st)=>{DF.set(id,`<radialGradient id="${id}">${st.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2]}"/>`).join('')}</radialGradient>`);return`url(#${id})`},
+LG=(id,st,x2,y2)=>{DF.set(id,`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${st.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2]}"/>`).join('')}</linearGradient>`);return`url(#${id})`},
+ball=(c,id,det,atm,r=50)=>E(0,0,r,r,c)+`<g clip-path="${CL(id,`<circle r="${r}"/>`)}">${det}</g>`+E(0,0,r,r,'url(#vol)')+E(0,0,r,r,'none',`stroke="${atm}" stroke-width="3" opacity=".45"`),
+dots=(a,f,op)=>a.map(p=>E(p[0],p[1],p[2],p[3]||p[2],f,`opacity="${op}"`)).join(''),
+spir=a0=>{let d='';for(let i=0;i<=34;i++){const t=i/34*6.6,r=5+t*7.4;d+=(i?'L':'M')+(r*Math.cos(t+a0)).toFixed(1)+' '+(r*Math.sin(t+a0)*.9).toFixed(1)}return d},
+spk=(c,sp,g)=>E(0,0,sp*g,sp*g,c,'opacity=".14"')+E(0,0,sp*.42,sp*.42,c,'opacity=".3"')+Pa(`M0-${sp}L${sp*.06}-${sp*.06}L${sp} 0L${sp*.06} ${sp*.06}L0 ${sp}L-${sp*.06} ${sp*.06}L-${sp} 0L-${sp*.06}-${sp*.06}Z`,c,'opacity=".9"')+E(0,0,sp*.15,sp*.15,'#fff'),
+cnst=(st,ln)=>ln.map(l=>ST('M'+l.map(i=>st[i][0]+' '+st[i][1]).join('L'),'#9fb4ff',1.6,'opacity=".6"')).join('')+st.map(p=>E(p[0],p[1],p[2]*2.6,p[2]*2.6,p[3]||'#fff','opacity=".2"')+E(p[0],p[1],p[2],p[2],p[3]||'#fff')).join(''),
+comet=(id,dc,ic,w,len,nuc)=>Pa(`M-46-${16+w}Q60-${22+w} ${len} ${30+w*2}Q70 ${2+w}-46-${14-w}Z`,LG('td'+id,[[0,dc,.95],[1,dc,0]],1,0))+Pa(`M-46-21L${len+20}-${40+w}L${len+20}-${30+w}L-46-14Z`,LG('ti'+id,[[0,ic,.8],[1,ic,0]],1,0))+E(-46,-17,20,20,'#fff','opacity=".22"')+E(-46,-17,9,9,'#fff')+E(-46,-17,4.5,4,nuc);
+const OB=[
+['mercury','Mercury','planet',()=>ball('#9b958d','me',dots([[-14,-12,9],[16,6,12],[-4,22,7],[22,-22,6]],'#6a655e',.55)+dots([[-15,-13,6],[15,5,8]],'#b9b3aa',.35),'#d8d2c8')],
+['venus','Venus','planet',()=>ball('#e6c78d','ve',[-30,-12,6,24].map(y=>ST(`M-52 ${y}Q-20 ${y-12} 0 ${y}T52 ${y}`,'#f8e6bc',8,'opacity=".55"')).join(''),'#ffe8b0')],
+['earth','Earth','planet',()=>ball('#2b68c9','ea',Pa('M-8-30Q10-34 20-18Q24 0 12 22Q4 34-6 22Q-14 4-8-30Z','#4c9a3a')+Pa('M-28-30Q-12-42-4-34Q-12-22-28-24Z','#5aa845')+Pa('M24-28Q42-24 46-6Q34-4 26-14Z','#8a9a45')+Pa('M-42 6Q-32-6-26 8Q-30 26-40 32Z','#4c9a3a')+E(0,-50,30,11,'#fff','opacity=".9"')+E(0,50,28,10,'#fff','opacity=".9"')+ST('M-40-12Q-20-20 2-8','#fff',5,'opacity=".6"')+ST('M10 12Q28 4 44 14','#fff',5,'opacity=".55"')+ST('M-30 34Q-10 28 8 38','#fff',4,'opacity=".5"'),'#8fc7ff')],
+['mars','Mars','planet',()=>ball('#c1552f','ma',E(-8,6,22,12,'#8e3b20','opacity=".55"')+E(20,-10,13,8,'#8e3b20','opacity=".4"')+ST('M-30 12L22 20','#7a2f1b',3,'opacity=".6"')+E(0,-50,20,9,'#fff','opacity=".9"'),'#ffb08a')],
+['jupiter','Jupiter','planet',()=>ball('#d8b98d','ju',[[-44,8,'#b9855a'],[-30,8,'#ecd6ae'],[-18,10,'#a8704a'],[-4,10,'#f0dab2'],[10,9,'#bb8a60'],[24,9,'#e8cea4'],[38,10,'#a97a58']].map(b=>`<rect x="-55" y="${b[0]}" width="110" height="${b[1]}" fill="${b[2]}" opacity=".85"/>`).join('')+E(16,20,14,8,'#c4552f')+E(16,20,17,10.5,'none','stroke="#f2d9b8" stroke-width="2" opacity=".6"'),'#ffe2b8')],
+['saturn','Saturn','planet',()=>{const rg=(w,c)=>`stroke="${c}" stroke-width="${w}"`;return`<g transform="rotate(-20)">`+E(0,0,96,25,'none',rg(14,'#cdb680'))+E(0,0,96,25,'none',rg(5,'#8c7a52')+' opacity=".5"')+ball('#e3cc93','sa',[-26,-8,10,28].map(y=>ST(`M-52 ${y}H52`,'#c9ad72',6,'opacity=".5"')).join(''),'#fff1c9',42)+Pa('M-96 0A96 25 0 0 0 96 0','none',rg(14,'#d8c28d'))+Pa('M-96 0A96 25 0 0 0 96 0','none',rg(5,'#8c7a52')+' opacity=".5"')+'</g>'},110],
+['uranus','Uranus','planet',()=>`<g transform="rotate(78)">`+E(0,0,74,17,'none','stroke="#bfe9ef" stroke-width="3" opacity=".6"')+`</g>`+ball('#9fe2e6','ur',ST('M-52-6H52','#c9f4f4',8,'opacity=".4"'),'#d6fbff',44)+`<g transform="rotate(78)">`+Pa('M-74 0A74 17 0 0 0 74 0','none','stroke="#bfe9ef" stroke-width="3" opacity=".8"')+`</g>`,80],
+['neptune','Neptune','planet',()=>ball('#3a5fd6','ne',E(-12,-6,18,5,'#8fb1ff','opacity=".55"')+E(12,16,10,6,'#1b3497')+ST('M-34-18Q-10-26 16-18','#fff',3,'opacity=".6"')+ST('M-10 30Q10 22 34 30','#fff',3,'opacity=".5"'),'#9db8ff')],
+['pluto','Pluto','planet',()=>ball('#c5b19c','pl',E(-30,-6,24,24,'#8a6f59','opacity=".5"')+`<g transform="translate(8 6) scale(.4)">${Pa(HEART,'#f3e8da')}</g>`,'#efe3d2',42),50],
+['moon','The Moon','moon',()=>ball('#c9c9c9','mo',dots([[-14,-6,16,12],[10,-16,10,8],[10,10,12,9]],'#8c8c8c',.55)+dots([[-30,16,5],[24,28,4],[-6,-34,4]],'#9a9a9a',.6)+E(-6,32,5,5,'#f4f4f4')+ST('M-6 32L-24 52M-6 32L16 54M-6 32L-34 40','#f4f4f4',1.5,'opacity=".5"'),'#f0f0f0')],
+['io','Io','moon',()=>ball('#e8d24f','io',dots([[-12,-8,6],[14,10,8],[-24,16,5]],'#c9561b',.85)+dots([[0,22,5],[18,-20,4]],'#f6f2c8',.9)+E(14,10,4,4,'#3a1a10'),'#fff2a0')],
+['europa','Europa','moon',()=>ball('#d9d0be','eu',ST('M-40-10Q-10 0 20-20','#9a5f3c',2.5,'opacity=".85"')+ST('M-30 20Q0 10 30 24','#a86c46',2,'opacity=".75"')+ST('M0-40Q12 0 4 40','#9a5f3c',2,'opacity=".6"')+ST('M-44 6Q-16 18 14 6','#b27a54',1.5,'opacity=".6"'),'#f4eee0')],
+['titan','Titan','moon',()=>ball('#dca240','ti',E(0,0,50,50,'#f0b95a','opacity=".3"')+ST('M-48-10Q0-20 48-10','#c98a2e',7,'opacity=".4"')+ST('M-46 16Q0 8 46 16','#e8b866',6,'opacity=".35"'),'#ffd48a')],
+['triton','Triton','moon',()=>ball('#e6cfcb','tr',E(0,-34,42,26,'#f6e1dd','opacity=".9"')+ST('M-20 12L-8 22M10 16L22 24M-2 30L6 36','#3b3236',3,'opacity=".5"')+dots([[-14,24,3],[8,8,3],[20,34,3]],'#bb9999',.6),'#fbe9e5')],
+['sun','The Sun','star',()=>E(0,0,96,96,RG('gSun',[[.35,'#ffb347',.45],[1,'#ff8a2a',0]]))+E(0,0,38,38,'#ffd24a')+E(0,0,38,38,RG('gSun2',[[0,'#fff6c0',1],[1,'#ffb02e',0]]))+dots([[-10,-6,3],[8,10,2.4],[14,-12,2]],'#b9571a',.6)+ST('M30-20Q60-36 46 2','#ff7a2e',4,'opacity=".75"')+ST('M-34 24Q-62 40-44-2','#ff7a2e',3,'opacity=".6"'),100],
+['sirius','Sirius','star',()=>spk('#cfe4ff',92,.9),95],
+['betel','Betelgeuse','star',()=>E(0,0,60,60,RG('gBet',[[0,'#ffb089',.9],[.5,'#ff6a3d',.5],[1,'#ff4a1a',0]]))+spk('#ff7a52',60,.5),70],
+['rigel','Rigel','star',()=>spk('#a9ccff',84,1),90],
+['polaris','Polaris','star',()=>spk('#fff1c2',70,.9)+E(34,-18,3.5,3.5,'#fff'),75],
+['antares','Antares','star',()=>spk('#ff5a3a',70,.7),75],
+['halley','Halley’s Comet','comet',()=>comet('h','#e9e7da','#9fd0ff',2,150,'#3a3631'),60],
+['hale','Hale–Bopp','comet',()=>comet('b','#fff3d0','#6fb4ff',9,190,'#2b2a28'),70],
+['neowise','NEOWISE','comet',()=>comet('n','#ffd98a','#7fb8ff',0,170,'#3a3026'),60],
+['andromeda','Andromeda Galaxy','deep',()=>`<g transform="rotate(-28)">`+E(0,0,124,42,RG('gA',[[0,'#fff3cf',1],[.18,'#e5d4a8',.9],[.5,'#7f93d9',.55],[1,'#4a5bb0',0]]))+ST('M-84 8Q0 18 84 4','#241d4a',4,'opacity=".55"')+E(74,-32,9,6,RG('gM',[[0,'#fff1d0',1],[1,'#c9bfa0',0]]))+E(-88,22,7,4,'#cfd6f5','opacity=".6"')+'</g>',100],
+['whirl','Whirlpool Galaxy','deep',()=>E(0,0,86,80,RG('gW',[[0,'#fff2c8',.9],[.25,'#8fa4ff',.45],[1,'#3a4fb8',0]]))+[0,3.14].map(a=>ST(spir(a),'#8fa6ff',9,'opacity=".45"')+ST(spir(a),'#e8eeff',2.5,'opacity=".6"')).join('')+E(0,0,10,10,'#fff3cf')+E(58,-42,13,11,RG('gW2',[[0,'#fff0cc',.95],[1,'#a6b4ff',0]])),90],
+['sombrero','Sombrero Galaxy','deep',()=>`<g transform="rotate(-8)">`+E(0,0,96,30,RG('gS',[[0,'#fff4d2',1],[.5,'#d8c7a0',.75],[1,'#8a7fb0',0]]))+E(0,0,34,34,RG('gS2',[[0,'#fff6dc',1],[1,'#d8c7a0',0]]))+`<rect x="-84" y="-4" width="168" height="8" rx="4" fill="#2b1c18" opacity=".85"/>`+'</g>',90],
+['orion','Orion Nebula','deep',()=>`<g transform="rotate(-20)">`+E(0,0,76,58,RG('gO1',[[0,'#ffffff',.95],[.3,'#ff7fc2',.7],[.7,'#8f5cd6',.35],[1,'#4a2d9c',0]]))+E(-30,16,46,28,RG('gO2',[[0,'#7fffe0',.6],[1,'#1a8f8f',0]]))+'</g>'+dots([[-3,-2,2],[3,-4,1.8],[5,3,1.8],[-5,4,1.6]],'#fff',1),80],
+['pillars','Pillars of Creation','deep',()=>E(0,0,84,64,RG('gP',[[0,'#2fc7b5',.5],[1,'#1c3a6b',0]]))+['M-38 54L-34-6Q-30-40-22-48L-10-24Q-6 0-2 54Z','M-4 54L2-30Q6-56 14-60L24-30Q28-6 30 54Z','M26 54L30 8Q34-14 42-18L50 6Q52 24 52 54Z'].map((p,i)=>Pa(p,LG('gPi'+i,[[0,'#ffb46a',1],[.22,'#8a5436',1],[1,'#3a2418',1]],0,1))).join('')+dots([[-50,-30,1.6],[44,-44,1.4],[-20,-52,1.2],[60,20,1.3]],'#fff',.9),80],
+['m87','M87* Black Hole','deep',()=>E(0,0,66,66,RG('gBh',[[.45,'#ff8a2a',.4],[1,'#ff8a2a',0]]))+E(0,0,32,32,'none',`stroke="${LG('gBr',[[0,'#7a2b00',.9],[1,'#ffb347',1]],0,1)}" stroke-width="13"`)+E(0,0,25,25,'#000'),70],
+['iss','ISS','craft',()=>[-54,-32,32,54].map(x=>`<rect x="${x-9}" y="-36" width="18" height="30" fill="${lit('#d9a53a')}"/><rect x="${x-9}" y="6" width="18" height="30" fill="${lit('#d9a53a')}"/>`).join('')+`<rect x="-62" y="-3" width="124" height="6" fill="${lit('#cfd6e8')}"/><rect x="-18" y="-9" width="36" height="18" rx="5" fill="${lit('#eef1f8')}"/><rect x="-4" y="-22" width="8" height="44" fill="${lit('#e1e6f2')}"/>`,70],
+['hubble','Hubble Telescope','craft',()=>`<rect x="-14" y="-52" width="28" height="30" fill="${lit('#2f4fa8')}"/><rect x="-14" y="22" width="28" height="30" fill="${lit('#2f4fa8')}"/><rect x="-44" y="-15" width="80" height="30" rx="7" fill="${lit('#c9ced8')}"/><rect x="28" y="-18" width="16" height="36" rx="3" fill="${lit('#8a93a8')}"/><rect x="-52" y="-10" width="10" height="20" rx="3" fill="${lit('#e2b94a')}"/>`,70],
+['jwst','James Webb Telescope','craft',()=>Pa('M-74 30L0 46L74 30L0 14Z',lit('#aeb4c6'))+Pa('M-64 24L0 38L64 24L0 10Z',lit('#c8ccd8'))+Pa('M-54 18L0 30L54 18L0 6Z',lit('#dfe2ec'))+[...Array(6)].flatMap((_,k)=>[[17,60*k],[34,60*k+30],[29.4,60*k]]).map(p=>{const x=p[0]*Math.cos(p[1]*Math.PI/180),y=-14+p[0]*Math.sin(p[1]*Math.PI/180);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${Pa('M9.5 0L4.75 8.2L-4.75 8.2L-9.5 0L-4.75-8.2L4.75-8.2Z',lit('#e8b13a'))}</g>`}).join(''),80],
+['voyager','Voyager 1','craft',()=>ST('M0 0L66 34','#aab2c4',3)+`<rect x="56" y="28" width="20" height="14" rx="3" fill="${lit('#6b7186')}"/>`+Pa('M-40-12Q0-42 40-12Q0 6-40-12Z',lit('#eef0f6'))+E(0,-10,4,4,lit('#c9ced8'))+ST('M-30 6L-70 22','#aab2c4',3)+`<rect x="-82" y="18" width="18" height="12" rx="3" fill="${lit('#6b7186')}"/>`,80],
+['sputnik','Sputnik 1','craft',()=>[[16,-8,92,-34],[16,8,92,34],[-16,-8,-92,-34],[-16,8,-92,34]].map(a=>ST(`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`,'#cbd2e0',2.5)).join('')+E(0,0,19,19,lit('#d7dbe3'))+HL(-6,-7,6),60],
+['orionc','Orion','const',()=>cnst([[-24,-42,3.2,'#ff7a4d'],[24,-40,2.6],[-11,0,2.4],[0,-2,2.6],[11,-4,2.4],[-26,44,2.4],[28,42,3.6,'#a9ccff'],[0,-56,1.8]],[[0,2],[1,4],[2,3,4],[2,5],[4,6],[0,7,1]]),70],
+['dipper','Big Dipper','const',()=>cnst([[-74,10,2.2],[-50,-4,2.4],[-28,-8,2.4],[-4,0,2.4],[2,24,2.4],[46,18,2.4],[50,-10,2.4]],[[0,1,2,3,6,5,4,3]]),70],
+['crux','Southern Cross','const',()=>cnst([[0,38,3,'#a9ccff'],[0,-38,2.8,'#ff9a6a'],[-24,6,2.4],[24,-4,2.2]],[[0,1],[2,3]]),60],
+['cass','Cassiopeia','const',()=>cnst([[-58,-10,2.4],[-28,12,2.4],[0,-8,2.6],[28,14,2.4],[58,-14,2.2]],[[0,1,2,3,4]]),60]];
+/* ---------- expanded library: sparkles, named stars, rocks, meteors, nebulae, galaxies, extremes, craft ---------- */
+const stp=(n,ro,ri,rot=-90)=>{let d='';for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=(rot+i*180/n)*Math.PI/180;d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}return d+'Z'},
+glow=(c,r,o=.5)=>E(0,0,r,r,RG('gl'+c.slice(1),[[0,c,1],[1,c,0]]),`opacity="${o}"`);
+OB.push(
+['twinkle','Twinkle','spark',c=>spk(c,80,.8),85,'#fff4c9'],
+['star5','Classic star','spark',c=>glow(c,70,.45)+Pa(stp(5,44,19),lit(c),`stroke="${sh(c,-60)}" stroke-width="2"`)+HL(-8,-12,10,.6),50,'#ffd23f'],
+['star6','Six-point star','spark',c=>glow(c,70,.4)+Pa(stp(6,46,24),lit(c))+HL(-8,-10,9,.6),50,'#7fd9ff'],
+['star8','Eight-point star','spark',c=>glow(c,74,.4)+Pa(stp(8,48,26),lit(c))+Pa(stp(8,30,16,-67.5),sh(c,60),'opacity=".6"'),50,'#ff9ad5'],
+['burst','Starburst','spark',c=>glow(c,80,.45)+Pa(stp(16,56,22),lit(c))+E(0,0,13,13,'#fff'),60,'#ffb347'],
+['rounded','Rounded star','spark',c=>glow(c,70,.4)+Pa(stp(5,36,17),lit(c),`stroke="${c}" stroke-width="14" stroke-linejoin="round"`)+HL(-8,-12,9,.7),52,'#ffe27a'],
+['glint','Diamond glint','spark',c=>glow(c,60,.35)+Pa('M0-58Q4-4 58 0Q4 4 0 58Q-4 4-58 0Q-4-4 0-58Z',c,'opacity=".95"')+E(0,0,8,8,'#fff'),60,'#ffffff'],
+['flare','Lens flare','spark',c=>glow(c,70,.5)+E(0,0,32,32,'none',`stroke="${c}" stroke-width="2" opacity=".6"`)+Pa('M-90 0H90','none',`stroke="${c}" stroke-width="3" opacity=".7"`)+[[-60,10],[44,8],[70,6]].map(p=>E(p[0],0,p[1],p[1],c,'opacity=".25"')).join('')+E(0,0,10,10,'#fff'),90,'#9fd0ff'],
+['orb','Glow orb','spark',c=>glow(c,64,.55)+E(0,0,16,16,lit(c))+HL(-4,-5,5),60,'#8f7bff'],
+['dustc','Stardust','spark',c=>[[-30,-12,3],[-10,14,2.2],[14,-18,2.6],[30,10,3.4],[2,-2,1.6],[-24,26,1.8],[22,30,1.6],[-38,6,1.4]].map(p=>E(p[0],p[1],p[2],p[2],c,'opacity=".9"')+E(p[0],p[1],p[2]*3,p[2]*3,c,'opacity=".15"')).join(''),50,'#cfe3ff'],
+['vega','Vega','star',()=>spk('#d6e6ff',82,.8),85],
+['proxima','Proxima Centauri','star',()=>glow('#ff5a3a',26,.6)+E(0,0,7,7,lit('#ff6a4a'))+HL(-2,-2,3),30],
+['acen','Alpha Centauri','star',()=>spk('#fff0c0',60,.7)+`<g transform="translate(46 -16)">${spk('#ffb26a',36,.7)}</g>`,70],
+['vycma','VY Canis Majoris','star',()=>E(0,0,70,70,RG('gVY',[[0,'#ffc09a',.95],[.45,'#ff5a30',.7],[.8,'#b72a12',.3],[1,'#b72a12',0]]))+E(-12,-10,16,12,'#ffd9bf','opacity=".4"'),75],
+['siriusb','Sirius B','star',()=>glow('#bfdcff',50,.6)+E(0,0,9,9,'#fff')+Pa('M0-52L3-3L52 0L3 3L0 52L-3 3L-52 0L-3-3Z','#cfe4ff','opacity=".7"'),55],
+['etac','Eta Carinae','star',()=>E(0,-28,26,40,RG('gEt1',[[0,'#ffd7a8',.9],[1,'#ff7a3a',0]]))+E(0,28,26,40,RG('gEt2',[[0,'#ffd7a8',.9],[1,'#ff7a3a',0]]))+spk('#fff2dc',50,.8),65],
+['phobos','Phobos','moon',()=>Pa(hp({n:2.1,l:.16,k:3,e:0},44,34),lit('#8a7d70'))+E(-16,-4,12,12,'#5e544b','opacity=".7"')+E(-16,-4,9,9,'none','stroke="#a69a8c" stroke-width="2" opacity=".6"')+dots([[14,10,5],[8,-16,4]],'#5e544b',.6),48],
+['ganymede','Ganymede','moon',()=>ball('#a89c8a','ga',dots([[-14,-8,16,12],[12,10,14,10]],'#6b6155',.6)+dots([[-4,-30,3],[26,-6,3],[-26,24,4]],'#d8d0c0',.8)+ST('M-40 18Q-10 8 30 20','#c9bfae',3,'opacity=".5"'),'#e6dccb')],
+['callisto','Callisto','moon',()=>ball('#6b5f52','ca',dots([[-18,-14,5],[10,-6,4],[20,14,6],[-8,20,4],[-26,10,3],[2,-30,3]],'#cfc6b6',.7)+E(-10,0,20,20,'none','stroke="#d8cfc0" stroke-width="2" opacity=".35"'),'#b3a898')],
+['enceladus','Enceladus','moon',()=>ball('#f2f6f9','en',ST('M-34 24L-10 30M-20 36L6 40M8 34L30 30','#6fb2d9',2.5,'opacity=".8"')+dots([[-22,-12,6],[14,-20,5]],'#c9d3dc',.6),'#fff')+ST('M-6 48Q-14 78-26 98M6 48Q16 80 28 100','#dff3ff',3,'opacity=".7"'),50],
+['charon','Charon','moon',()=>ball('#a8a39b','ch',E(0,-42,20,12,'#9a2f2a','opacity=".85"')+dots([[-16,6,9],[14,16,6]],'#7a756e',.5),'#d9d4cc',44),46],
+['mimas','Mimas','moon',()=>ball('#bdbdc0','mi',E(-14,-8,17,17,'#8d8d92','opacity=".6"')+E(-14,-8,8,8,'#d8d8dc')+dots([[18,14,4],[8,-24,3.5],[24,-10,3]],'#8d8d92',.6),'#e8e8ec',46),48],
+['ceres','Ceres','rock',()=>ball('#8c8780','ce',dots([[-12,-8,5],[14,10,4],[0,26,3]],'#6a655e',.6)+E(10,-18,5,5,'#f2f2f2'),'#c9c4bc',38),42],
+['vesta','Vesta','rock',()=>Pa(hp({n:2.3,l:.1,k:1,e:0},42,38),lit('#a8a096'))+E(0,26,28,10,'#7d756b','opacity=".5"')+E(0,28,10,5,'#c9c0b2')+E(-14,-8,5,5,'#6a645a','opacity=".5"'),46],
+['eros','Eros','rock',()=>Pa(hp({n:2.5,l:.1,k:5,e:0},66,26),lit('#a58a6b'))+E(-26,0,13,9,'#5c4b39','opacity=".5"')+dots([[22,-6,5],[4,8,4]],'#5c4b39',.55),66],
+['bennu','Bennu','rock',()=>Pa('M0-44L40-14L36 30L0 46L-38 30L-42-14Z',lit('#5f5b57'),'stroke="#8a847e" stroke-width="2" stroke-linejoin="round"')+dots([[-10,-6,6],[14,12,5],[-14,22,4],[18,-14,4]],'#46433f',.6)+E(8,-4,4,4,'#c9c4be'),50],
+['oumuamua','ʻOumuamua','rock',()=>Pa(hp({n:2.1,l:.04,k:2,e:0},78,13),LG('gOu',[[0,'#7a4a36',1],[.5,'#c07a52',1],[1,'#6a3e2c',1]],1,0))+E(-30,-2,3,3,'#9a5a3c','opacity=".5"'),80],
+['eris','Eris','rock',()=>ball('#e9e6e1','er',E(-12,8,12,12,'#cfcac2','opacity=".5"')+E(12,14,8,6,'#cfc7bb','opacity=".5"'),'#fff',40),44],
+['haumea','Haumea','rock',()=>Pa(hp({n:2,l:0,k:0,e:0},58,34),lit('#e8e4de'))+E(-14,4,12,7,'#a24a3a','opacity=".8"')+E(0,0,64,10,'none','stroke="#e8e4de" stroke-width="3" opacity=".5" transform="rotate(-20)"'),62],
+['makemake','Makemake','rock',()=>ball('#c8896a','mk',dots([[-12,-6,14],[14,12,10]],'#9a5f43',.6),'#f0c9b0',38),42],
+['sl9','Shoemaker–Levy 9','comet',()=>[0,1,2,3,4,5,6].map(i=>E(-80+i*26,-6+i*3,5-i*.2,5-i*.2,'#ffe9c4')+Pa(`M${-80+i*26} ${-8+i*3}L${-32+i*26} ${i*3+4}L${-80+i*26} ${-2+i*3}Z`,'rgba(255,233,196,.45)')).join(''),90],
+['67p','Comet 67P','comet',()=>Pa(hp({n:2.2,l:.12,k:4,e:0},34,30),lit('#6d6258'))+`<g transform="translate(40 -4)">${Pa(hp({n:2.2,l:.12,k:7,e:0},26,22),lit('#7a6f64'))}</g>`+E(14,4,12,7,'#4a4239','opacity=".6"')+ST('M-10-30Q30-50 60-36','#e8e4d8',2,'opacity=".6"'),60],
+['ison','Comet ISON','comet',()=>comet('i','#fff6e0','#8fc4ff',5,160,'#3a3a3a'),60],
+['mcnaught','Great Comet McNaught','comet',()=>Pa('M-46-20Q40-90 190-70L190 70Q40 30-46-12Z',LG('tfm',[[0,'#ffe2a8',.95],[.6,'#ff9a4a',.4],[1,'#ff9a4a',0]],1,0))+[-40,-20,0,20,40].map(y=>ST(`M-46-14L190 ${y}`,'#ffe9c4',1.2,'opacity=".35"')).join('')+E(-46,-17,20,20,'#fff','opacity=".3"')+E(-46,-17,9,9,'#fff'),80],
+['shoot','Shooting star','meteor',c=>Pa('M-90 40L0 0L4 6Z',LG('gSh'+c.slice(1),[[0,c,0],[1,c,1]],1,0))+ST('M-70 32L-4 2',c,3,'opacity=".7"')+glow(c,26,.7)+E(2,2,5,5,'#fff'),60,'#ffffff'],
+['perseids','Perseid shower','meteor',()=>[[-60,-40],[-20,-60],[20,-30],[50,-58],[-40,0],[30,10],[0,-10]].map((p,i)=>ST(`M${p[0]} ${p[1]}L${p[0]-26-i*3} ${p[1]+22+i*2}`,'#fff',2+(i%3)*.8,'opacity=".8"')+E(p[0],p[1],2.4,2.4,'#fff')).join(''),80],
+['fireball','Chelyabinsk fireball','meteor',()=>Pa('M0-12L120-30L120 18L0 12Z',LG('gFb',[[0,'#ffd27a',.95],[.5,'#ff7a2a',.5],[1,'#ff7a2a',0]],1,0))+E(0,0,26,26,RG('gFb2',[[0,'#fff',1],[.4,'#ffd27a',.8],[1,'#ff7a2a',0]]))+E(0,0,8,8,'#fff'),70],
+['meteorite','Iron meteorite','meteor',()=>Pa(hp({n:2.2,l:.14,k:6,e:0},40,32),lit('#6b6d73'))+dots([[-12,-6,7],[10,8,6],[-4,16,4],[16,-12,4]],'#3d3f44',.6)+ST('M-30-14Q-10-24 14-18','#b9bcc4',2,'opacity=".6"'),46],
+['belt','Asteroid belt','meteor',()=>[...Array(34)].map((_,i)=>{const a=i*2.4,r=40+((i*37)%70),s=1.5+(i*7)%4;return E((Math.cos(a)*r*1.4).toFixed(1),(Math.sin(a)*r*.35).toFixed(1),s*1.2,s,lit('#8c8780'))}).join(''),100],
+['crab','Crab Nebula','neb',()=>E(0,0,60,50,RG('gCr1',[[0,'#7fb8ff',.55],[.6,'#5a7ad6',.3],[1,'#3a4aa8',0]]))+E(0,0,52,42,RG('gCr2',[[.2,'#ff6a3a',0],[.7,'#ff6a3a',.55],[1,'#ff3a1a',0]]))+[0,1,2,3,4,5,6,7,8].map(i=>{const a=i*.9;return ST(`M${(Math.cos(a)*10).toFixed(0)} ${(Math.sin(a)*8).toFixed(0)}Q${(Math.cos(a+.8)*34).toFixed(0)} ${(Math.sin(a+.8)*30).toFixed(0)} ${(Math.cos(a+.4)*54).toFixed(0)} ${(Math.sin(a+.4)*44).toFixed(0)}`,'#ff9a6a',1.6,'opacity=".6"')}).join('')+E(0,0,4,4,'#fff'),70],
+['horse','Horsehead Nebula','neb',()=>E(0,0,86,60,RG('gHo',[[0,'#ff8a8a',.6],[1,'#b8284a',0]]))+Pa('M-60 60L-60 10Q-44-4-30 6L-24-22Q-14-40 4-34L12-18Q22-12 20 2L30 16Q40 26 34 60Z','#120a14')+dots([[-60,-30,1.4],[50,-24,1.3],[64,20,1.2]],'#fff',.9),80],
+['ring','Ring Nebula','neb',()=>E(0,0,50,42,RG('gRi1',[[.5,'#6fb4ff',0],[.72,'#4fd8e8',.7],[.9,'#ff6a8a',.5],[1,'#ff6a8a',0]]))+E(0,0,10,10,'#cfe6ff','opacity=".85"'),55],
+['helix','Helix Nebula','neb',()=>E(0,0,58,58,RG('gHx',[[.5,'#4fd8e8',0],[.7,'#4fd8e8',.6],[.88,'#ff8a4a',.6],[1,'#ff8a4a',0]]))+E(0,0,34,34,RG('gHx2',[[0,'#1a3a6a',.6],[1,'#1a3a6a',0]]))+E(0,0,4,4,'#fff'),60],
+['catseye','Cat’s Eye Nebula','neb',()=>E(0,0,56,56,RG('gCe1',[[0,'#9fe8ff',.9],[.5,'#4aa8d8',.5],[1,'#2a5aa8',0]]))+E(0,0,40,40,'none','stroke="#7fe0ff" stroke-width="3" opacity=".5"')+E(0,0,26,26,'none','stroke="#ff9a6a" stroke-width="3" opacity=".5"')+ST('M-40 0Q0-24 40 0Q0 24-40 0','#ffe9c4',2,'opacity=".5"')+E(0,0,5,5,'#fff'),60],
+['pleiades','Pleiades','neb',()=>E(0,0,70,60,RG('gPl',[[0,'#7fb8ff',.35],[1,'#2a5aa8',0]]))+[[-30,-14,5],[-10,8,6],[14,-6,5.5],[28,18,4],[4,-28,4.5],[-4,26,3.5],[34,-22,3]].map(p=>E(p[0],p[1],p[2]*3.4,p[2]*3.4,'#9fd0ff','opacity=".2"')+E(p[0],p[1],p[2],p[2],'#fff')).join(''),70],
+['omegacen','Omega Centauri','neb',()=>E(0,0,52,52,RG('gOm',[[0,'#fff3d2',.95],[.35,'#ffd98a',.55],[1,'#ffd98a',0]]))+[...Array(46)].map((_,i)=>{const a=i*2.4,r=Math.pow(i/46,.7)*44;return E((Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1),1.4,1.4,'#fff','opacity=".85"')}).join(''),55],
+['milkyway','Milky Way','gal',()=>`<g transform="rotate(-18)">`+E(0,0,130,26,RG('gMW',[[0,'#fff3d2',.95],[.3,'#e8d4a8',.6],[1,'#7f8fd8',0]]))+E(0,0,130,9,'#1a1230','opacity=".35"')+[...Array(40)].map((_,i)=>E(((i*53)%240-120),(((i*29)%40)-20)*.5,1.2,1.2,'#fff','opacity=".8"')).join('')+'</g>',110],
+['cartwheel','Cartwheel Galaxy','gal',()=>E(0,0,56,52,'none','stroke="#7fb4ff" stroke-width="7" opacity=".7"')+E(0,0,20,18,RG('gCw',[[0,'#ffd98a',.95],[1,'#ff9a4a',0]]))+[0,1,2,3,4,5,6].map(i=>ST(`M0 0L${(Math.cos(i*.9)*50).toFixed(0)} ${(Math.sin(i*.9)*46).toFixed(0)}`,'#9fb8ff',1.4,'opacity=".5"')).join('')+E(44,-32,6,6,'#9fd0ff','opacity=".8"'),70],
+['lmc','Large Magellanic Cloud','gal',()=>E(0,0,80,52,RG('gLm',[[0,'#fff1d0',.9],[.45,'#b8c4f0',.5],[1,'#5a6ab0',0]]))+E(-14,-10,22,16,RG('gLm2',[[0,'#ff9ab8',.55],[1,'#ff9ab8',0]]))+E(18,12,14,10,'#cfd6ff','opacity=".25"'),80],
+['sgra','Sagittarius A*','ext',()=>E(0,0,52,52,RG('gSg',[[.3,'#ffb35a',.5],[1,'#ff7a2a',0]]))+E(0,0,22,22,'none',`stroke="${LG('gSgr',[[0,'#8a3a10',.9],[1,'#ffc980',1]],1,1)}" stroke-width="9"`)+E(0,0,17,17,'#000'),55],
+['sn1987a','SN 1987A','ext',()=>E(0,0,60,60,RG('gSn',[[0,'#fff',.9],[.3,'#ffb0d0',.4],[1,'#ff6a9a',0]]))+E(0,0,32,32,'none','stroke="#ff9ab8" stroke-width="4" opacity=".8"')+E(0,-28,22,8,'none','stroke="#ffd0e0" stroke-width="3" opacity=".6"')+E(0,28,22,8,'none','stroke="#ffd0e0" stroke-width="3" opacity=".6"')+E(0,0,6,6,'#fff'),65],
+['eclipse','Total Solar Eclipse','ext',()=>E(0,0,86,86,RG('gEc',[[.35,'#cfe0ff',.85],[.6,'#9fb8ff',.3],[1,'#9fb8ff',0]]))+Pa(stp(32,84,52),'#dfe9ff','opacity=".28"')+E(0,0,44,44,'#000')+E(0,0,46,46,'none','stroke="#fff" stroke-width="3" opacity=".7"')+E(34,-30,5,5,'#fff'),88],
+['bloodmoon','Blood Moon','ext',()=>ball('#a8452e','bm',dots([[-14,-6,16,12],[10,-16,10,8],[10,10,12,9]],'#6a2618',.6),'#ff9a6a')],
+['pulsar','Crab Pulsar','ext',()=>Pa('M-5 0L-28-96L28-96L5 0Z',LG('gPu1',[[0,'#bfe6ff',0],[1,'#bfe6ff',.9]],0,1))+Pa('M-5 0L-28 96L28 96L5 0Z',LG('gPu2',[[0,'#bfe6ff',.9],[1,'#bfe6ff',0]],0,1))+glow('#8fd0ff',46,.7)+E(0,0,8,8,'#fff'),100],
+['apollo','Apollo 11','craft',()=>Pa('M-30 28L-14-30Q0-40 14-30L30 28Q0 38-30 28Z',lit('#c9ced8'))+Pa('M-26 22Q0 30 26 22L30 28Q0 38-30 28Z',lit('#7a6f64'))+E(0,-4,6,8,lit('#2a2f3c')),50],
+['lem','Lunar Module Eagle','craft',()=>`<rect x="-26" y="-28" width="52" height="30" rx="8" fill="${lit('#d9a53a')}"/><rect x="-18" y="2" width="36" height="22" fill="${lit('#e8c35a')}"/>`+[-1,1].map(k=>ST(`M${k*18} 22L${k*52} 52M${k*18} 22L${k*38} 52`,'#cfd6e8',3)+E(k*52,54,9,3,'#cfd6e8')+E(k*38,54,7,3,'#cfd6e8')).join('')+E(0,-14,8,6,lit('#2a2f3c')),65],
+['shuttle','Space Shuttle','craft',()=>Pa('M-70 6L50-12Q86-8 94 4Q86 14 50 14L-70 22Z',lit('#eef0f6'))+Pa('M-70 6L-46-22L-30 4Z',lit('#eef0f6'))+Pa('M-60 22L-76 30L-76 8Z',lit('#2a2f3c'))+Pa('M-14 6L18 26L36 8Z',lit('#2a2f3c'))+E(70,2,10,3,lit('#2a2f3c')),95],
+['saturnv','Saturn V','craft',()=>`<rect x="-12" y="-80" width="24" height="120" rx="3" fill="${lit('#f1f3f8')}"/><rect x="-12" y="-30" width="24" height="26" fill="${lit('#2a2f3c')}"/><rect x="-12" y="-80" width="24" height="12" fill="${lit('#2a2f3c')}"/>`+Pa('M-12-80L0-108L12-80Z',lit('#f1f3f8'))+Pa('M-12 30L-26 60L-12 46ZM12 30L26 60L12 46Z',lit('#2a2f3c'))+E(0,48,8,10,RG('gSv',[[0,'#fff',1],[.5,'#ffb347',.8],[1,'#ff7a2a',0]])),85],
+['curiosity','Curiosity Rover','craft',()=>`<rect x="-30" y="-14" width="60" height="22" rx="4" fill="${lit('#d8d4cc')}"/><rect x="-18" y="-30" width="22" height="16" rx="3" fill="${lit('#aab2c4')}"/>`+ST('M14-14L24-44','#aab2c4',3)+E(24,-46,6,5,lit('#2a2f3c'))+[-26,-10,10,26].map(x=>E(x,22,8,8,lit('#2a2f3c'))).join('')+ST('M-26 14L-26 22M26 14L26 22','#8a93a8',3),55],
+['starman','Starman’s Roadster','craft',()=>Pa('M-60 8Q-46-14-14-16L12-22Q30-24 40-12L62 4Q70 14 60 18L-56 20Q-66 18-60 8Z',lit('#c8372d'))+E(-34,22,13,13,lit('#16181f'))+E(38,22,13,13,lit('#16181f'))+E(-34,22,6,6,lit('#cfd6e8'))+E(38,22,6,6,lit('#cfd6e8'))+E(-8,-14,8,8,lit('#eef0f6')),70],
+['ufo','Flying saucer','craft',c=>E(0,6,64,16,lit('#aab2c4'))+Pa('M-30 2Q-26-30 0-32Q26-30 30 2Z',lit(c))+[-40,-20,0,20,40].map(x=>E(x,10,4,4,lit('#ffd23f'))).join('')+Pa('M-22 22L-46 70L46 70L22 22Z',LG('gUf',[[0,'#bfffe0',.5],[1,'#bfffe0',0]],0,1)),70,'#7ee06a'],
+['scorpius','Scorpius','const',()=>cnst([[-60,-30,2.4],[-42,-22,3.4,'#ff5a3a'],[-28,-8,2.4],[-14,6,2.2],[0,22,2.2],[16,34,2.4],[34,34,2.6],[46,22,2.2],[44,8,2.2],[56,-4,2.4]],[[0,1,2,3,4,5,6,7,8,9]]),70],
+['leo','Leo','const',()=>cnst([[-50,10,2.4,'#a9ccff'],[-30,-6,2.4],[-14,-24,2.4],[-26,-40,2.6],[-44,-34,2.2],[10,-14,2.4],[48,14,2.8,'#cfe4ff']],[[0,1,2,3,4],[2,5,6],[1,5]]),70],
+['cygnus','Cygnus','const',()=>cnst([[0,-48,2.8],[0,-12,2.6],[0,34,2.4],[-34,-8,2.2],[34,-10,2.2]],[[0,1,2],[3,1,4]]),60]);
+OB.forEach(o=>{if(['andromeda','whirl','sombrero'].includes(o[0]))o[2]='gal';if(['orion','pillars'].includes(o[0]))o[2]='neb';if(o[0]==='m87')o[2]='ext'});
+try{S.bg.objs=S.bg.objs.filter(o=>OB.some(x=>x[0]===o.t))}catch(e){}
+const newObj=t=>{let x,y;do{x=Math.round((Math.random()-.5)*170);y=Math.round((Math.random()-.5)*170)}while(Math.abs(x)<38&&Math.abs(y)<46);return{t,x,y,s:1.2,r:['saturn','andromeda','sombrero'].includes(t)?0:Math.round((Math.random()-.5)*50)}};
+const objThumb=o=>{DF=new Map();const b=o[3](o[5]),v=(o[4]||60)*1.15;return`<svg viewBox="${-v} ${-v} ${2*v} ${2*v}"><defs>${[...DF.values()].join('')}</defs>${b}</svg>`};
+/* procedural sky textures + seeded starfield */
+const BT={},SC={};
+function btex(kind,tint){const key=kind+tint.slice(1);if(BT[key])return'bt_'+key;const W=kind==='galaxy'?512:256,Hh=256,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const c=cv.getContext('2d'),im=c.createImageData(W,Hh),rgb=[1,3,5].map(i=>parseInt(tint.slice(i,i+2),16));
+const hh=(x,y)=>{let h=(Math.imul(x,374761393)+Math.imul(y,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295},
+vn=(x,y)=>{const x0=Math.floor(x),y0=Math.floor(y),u=x-x0,v=y-y0,s=u*u*(3-2*u),t=v*v*(3-2*v),a=hh(x0,y0),b=hh(x0+1,y0),cc=hh(x0,y0+1),d=hh(x0+1,y0+1);return a+(b-a)*s+(cc-a)*t+(a-b-cc+d)*s*t},
+fb=(x,y,o)=>{let v=0,a=.5;for(let i=0;i<o;i++){v+=a*vn(x*(1<<i),y*(1<<i));a/=2}return v/.97};
+for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const u=x/W,w=y/Hh;let al,mx=0;
+if(kind==='nebula'){const v=fb(u*3.2,w*3.2,5);al=Math.pow(Math.max(0,Math.min(1,(v-.36)*2.6)),1.4);mx=Math.max(0,Math.min(1,(v-.62)*2.5))}
+else if(kind==='dust'){const v=fb(u*9,w*9,4);al=Math.max(0,Math.min(1,(v-.42)*2.2))*.7;mx=.2}
+else{const d=w-.5,band=Math.exp(-d*d/.012),v=fb(u*7,w*7,4);al=Math.min(1,band*(.25+1.1*v));mx=.55*band}
+im.data.set([rgb[0]+(255-rgb[0])*mx,rgb[1]+(255-rgb[1])*mx,rgb[2]+(255-rgb[2])*mx,al*255],(y*W+x)*4)}
+c.putImageData(im,0,0);
+if(kind==='galaxy'){c.fillStyle='#fff';for(let i=0;i<900;i++){const x=Math.random()*W,d=(Math.random()+Math.random()-1)*.16,y=(.5+d)*Hh;c.globalAlpha=Math.random()*.8;c.fillRect(x,y,1,1)}}
+BT[key]=1;$('#tx').insertAdjacentHTML('beforeend',`<image id="bt_${key}" href="${cv.toDataURL()}" x="-1500" y="-1000" width="3000" height="2000" preserveAspectRatio="none"/>`);return'bt_'+key}
+function starsSVG(n,seed){const k=n+'_'+seed;if(SC[k])return SC[k];let a=seed>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967295};let o='';
+for(let i=0;i<n;i++){const x=((r()-.5)*1700)|0,y=((r()-.5)*1400)|0,z=r(),rad=z>.97?2.6:z>.85?1.7:1,c=['#fff','#cfe3ff','#fff1c9','#ffd6d6'][(r()*4)|0];o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="${c}" opacity="${(.5+r()*.5).toFixed(2)}"/>`+(z>.97?`<circle cx="${x}" cy="${y}" r="6" fill="${c}" opacity=".18"/>`:'')}return SC[k]=o}
+function drawBG(){DF=new Map();const B=S.bg,A=450*asp,tx=B.tex==='none'?'':`<use href="#${btex(B.tex,B.tint)}" opacity="${B.amt}"${B.tex==='galaxy'?' transform="rotate(-28)"':''} style="mix-blend-mode:screen"/>`;
+const ob=B.objs.map((o,i)=>{const d=OB.find(x=>x[0]===o.t);if(!d)return'';const rr=d[4]||60,hl=i===selO&&tab==='cosmos';return`<g data-o="${i}" transform="translate(${(o.x/100*A).toFixed(1)} ${(o.y*4.5).toFixed(1)})"><g transform="rotate(${o.r}) scale(${o.s})">${d[3](o.c||d[5])}</g>${hl?`<circle r="${(rr+10)*o.s}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>`:''}<circle r="${rr*o.s}" fill="rgba(0,0,0,0)"/>${B.names?`<text y="${rr*o.s+22}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" opacity=".8" font-family="Space Grotesk,sans-serif">${d[1]}</text>`:''}</g>`}).join('');
+$('#bgs').innerHTML=`<defs>${[...DF.values()].join('')}<radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="0" cy="-60" r="900"><stop offset="0" stop-color="${B.c1}"/><stop offset="1" stop-color="${B.c2}"/></radialGradient></defs><rect x="-4000" y="-4000" width="8000" height="8000" fill="url(#sky)"/>${tx}<g>${starsSVG(B.stars,B.seed)}</g>${ob}`}
+function skyH(){const B=S.bg;return`<h3>Sky colour</h3><div class="grid">`+Object.entries(BGP).map(([k,p])=>`<button class="pre${B.c1===p[1]&&B.c2===p[2]?' on':''}" data-bp="${k}" style="background:radial-gradient(circle at 50% 30%,${p[1]},${p[2]})">${p[0]}</button>`).join('')+`</div><div class="sws" style="margin-top:10px"><label class="sw" style="background:${B.c1}" title="Centre colour"><input type="color" data-bc="c1" value="${B.c1}"></label><label class="sw" style="background:${B.c2}" title="Edge colour"><input type="color" data-bc="c2" value="${B.c2}"></label><span style="align-self:center;color:var(--mu)">Centre &amp; edge colours</span></div><h3>Texture</h3><div class="tgs">`+[['none','Clear'],['nebula','Nebula clouds'],['galaxy','Milky Way'],['dust','Cosmic dust']].map(t=>`<button class="tg${B.tex===t[0]?' on':''}" data-bt="${t[0]}">${t[1]}</button>`).join('')+`</div><h3>Texture tint</h3><div class="sws">`+PAL.vv.slice(0,8).map(v=>`<button class="sw${B.tint===v?' on':''}" data-btint="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`</div>`+sld('bg','amt','Texture strength',0,1,.01,B.amt)+sld('bg','stars','Stars',0,600,1,B.stars)+`<button class="b" data-act="shuf" style="margin-top:6px">✦ Reshuffle stars</button>`}
+function cosH(){const B=S.bg,sel=B.objs[selO],nm=o=>OB.find(x=>x[0]===o.t)[1];let h=`<div class="tgs" style="margin-top:6px">`+CATS.map(c=>`<button class="tg${ccat===c[0]?' on':''}" data-cat="${c[0]}">${c[1]}</button>`).join('')+`</div><h3>Tap to add to your sky</h3><div class="grid">`+OB.filter(o=>o[2]===ccat).map(o=>`<button class="opt" data-add="${o[0]}">${objThumb(o)}<span>${o[1]}</span></button>`).join('')+`</div><h3>On your sky (${B.objs.length})</h3>`;
+h+=B.objs.length?`<div class="tgs">`+B.objs.map((o,i)=>`<button class="tg${i===selO?' on':''}" data-oi="${i}">${nm(o)}</button>`).join('')+'</div>':'<p style="color:var(--mu)">Nothing yet. Add a planet, moon or comet above, then drag it into place on the stage.</p>';
+if(sel)h+=`<details open style="margin-top:12px"><summary>${nm(sel)}</summary>`+sld('obj','x','Left / right',-130,130,1,sel.x)+sld('obj','y','Up / down',-130,130,1,sel.y)+sld('obj','s','Size',.3,3.5,.01,sel.s)+sld('obj','r','Tilt',-180,180,1,sel.r)+(OB.find(x=>x[0]===sel.t)[5]?`<h3>Colour</h3><div class="sws">`+PAL.vv.map(v=>`<button class="sw${(sel.c||OB.find(x=>x[0]===sel.t)[5])===v?' on':''}" data-oc="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')+`</div>`:'')+`<div class="row"><button class="b" data-act="del">Remove</button><button class="b" data-act="clr">Clear sky</button></div></details>`;
+return h+`<div class="tgs" style="margin-top:14px"><button class="tg${B.names?' on':''}" data-act="names">Show names</button></div>`}
+function rndSky(){const B=S.bg,p=pick(Object.values(BGP));B.c1=p[1];B.c2=p[2];B.tex=pick(['nebula','galaxy','dust','nebula']);B.tint=pick(PAL.vv.slice(0,8));B.seed=Math.random()*1e6|0;B.stars=120+(Math.random()*300|0);B.objs=[];for(let i=0,n=3+(Math.random()*3|0);i<n;i++)B.objs.push(newObj(pick(OB)[0]));selO=0}
+/* camera: modes + per-part focus, background drifts at a fraction of the zoom for depth */
+const FULL=[0,-40,720];
+function target(){if(mode==='wide')return[0,0,1400];if(mode==='full')return FULL;if(mode==='face')return[0,0,430];const f=FOC[tab]||FULL;return focused||f[2]>=1000?f:FULL}
+function setView(anim){const el=$('#stw'),w=el.clientWidth,h=el.clientHeight;if(!(w>0&&h>0))return;asp=w/h;const [cx,cy,hh]=target(),H=Math.max(hh,hh*.85/asp),to=[cx,cy,H];let from=VB.slice();if(!from.every(Number.isFinite))from=to.slice();const t0=performance.now(),D=anim?260:0;cancelAnimationFrame(raf0);
+const step=t=>{const k=D?Math.min(1,(t-t0)/D):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2,nv=from.map((v,i)=>v+(to[i]-v)*e);if(!nv.every(Number.isFinite))return;VB=nv;const W=VB[2]*asp,Hb=900*Math.pow(VB[2]/720,.3),Wb=Hb*asp;$('#stage').setAttribute('viewBox',`${VB[0]-W/2} ${VB[1]-VB[2]/2} ${W} ${VB[2]}`);$('#bgs').setAttribute('viewBox',`${VB[0]*.25-Wb/2} ${VB[1]*.25-Hb/2} ${Wb} ${Hb}`);if(k<1)raf0=requestAnimationFrame(step)};step(t0)}
+function vmUp(){document.querySelectorAll('#vm button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode))}
+$('#vm').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;focused=true;vmUp();setView(true)};
+let dg=null;const bgs=$('#bgs');
+bgs.onpointerdown=e=>{const g=e.target.closest('[data-o]');if(!g)return;dg={i:+g.dataset.o,g,m:0};selO=dg.i;try{bgs.setPointerCapture(e.pointerId)}catch(_){}};
+bgs.onpointermove=e=>{if(!dg)return;if(!dg.m){push();dg.m=1;btns()}const pt=bgs.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(bgs.getScreenCTM().inverse()),o=S.bg.objs[dg.i];o.x=Math.max(-130,Math.min(130,p.x/(450*asp)*100));o.y=Math.max(-130,Math.min(130,p.y/4.5));dg.g.setAttribute('transform',`translate(${(o.x/100*450*asp).toFixed(1)} ${(o.y*4.5).toFixed(1)})`)};
+bgs.onpointerup=bgs.onpointercancel=()=>{if(!dg)return;const d=dg;dg=null;if(d.m)save();if(tab!=='cosmos')goTab('cosmos',1);else{drawBG();drawPanel()}};
+new ResizeObserver(()=>{setView(false);drawBG()}).observe($('#stw'));
+function boot(){drawStage();drawBG();vmUp();drawRail();drawPanel();btns();setView(false);requestAnimationFrame(()=>{setView(false);drawBG()});setTimeout(()=>{setView(false);drawBG()},400)}try{boot()}catch(e){try{localStorage.removeItem(KEY)}catch(_){}S=norm(dflt());boot()}addEventListener('load',()=>{setView(false);drawBG()});
+</script></body></html>
