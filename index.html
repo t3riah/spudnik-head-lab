@@ -65,7 +65,7 @@ aside{border-left:0;border-top:1px solid var(--ln);flex-direction:column;border-
 <radialGradient id="gls" cx=".4" cy=".3" r=".9"><stop offset=".6" stop-color="#bfe6ff" stop-opacity=".07"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".32"/></radialGradient>
 <g id="tx"></g></defs></svg>
 <header><h1><b>Spud</b>nik<small>Head Lab</small></h1><button class="b" id="un" aria-label="Undo">↶<span class="lb"> Undo</span></button><button class="b" id="re" aria-label="Redo">↷<span class="lb"> Redo</span></button><button class="b" id="rs" aria-label="Reset">⟲<span class="lb"> Reset</span></button><button class="b" id="rn" aria-label="Random head">🎲<span class="lb"> Random head</span></button><button class="b" id="ra" aria-label="Random everything">🌠<span class="lb"> Random everything</span></button><button class="b" id="ex" aria-label="Export or import">⇪<span class="lb"> Export / import</span></button></header>
-<main><section id="sw"><div id="stw"><svg id="bgs" xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="-300 -330 600 660"></svg><div id="vm"><button data-m="wide" title="See the whole sky">Wide</button><button data-m="full" title="Whole head">Full</button><button data-m="face" title="Face close-up">Face</button><button data-m="auto" class="on" title="Zooms to the part you are editing. Tap its tab again to zoom out.">Auto</button></div><div id="hint">Tap a part to edit it · tap its tab again to zoom out</div><div id="toast" role="status" aria-live="polite"></div></div></section><aside><nav id="rail"></nav><div id="pb"></div></aside></main>
+<main><section id="sw"><div id="stw"><svg id="bgs" xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900"></svg><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="-300 -330 600 660"></svg><div id="vm"><button data-m="wide" title="See the whole sky">Wide</button><button data-m="full" class="on" title="Whole head">Full</button><button data-m="face" title="Face close-up">Face</button><button data-m="auto" title="Zooms to the part you are editing. Tap its tab again to zoom out.">Auto</button></div><div id="hint">Tap a part to edit it</div><div id="toast" role="status" aria-live="polite"></div></div></section><aside><nav id="rail"></nav><div id="pb"></div></aside></main>
 <dialog id="dlg"><h2>Export / import</h2><p>Copy this JSON to keep your head. To restore one, paste it here and press Load.</p><textarea class="tx" id="jt"></textarea><div class="row"><button class="b" id="jc">Copy</button><button class="b" id="jl">Load pasted JSON</button><button class="b" id="jx">Close</button></div><p id="jm"></p></dialog>
 <script>
 const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],INK='#1a1230';
@@ -258,7 +258,7 @@ $('#jx').onclick=()=>$('#dlg').close();
 $('#jc').onclick=async()=>{const t=$('#jt');t.select();try{await navigator.clipboard.writeText(t.value);$('#jm').textContent='Copied.'}catch(e){document.execCommand('copy');$('#jm').textContent='Selected. Press Ctrl+C or Cmd+C to copy.'}};
 $('#jl').onclick=()=>{try{const o=JSON.parse($('#jt').value);if(!o.head||!o.s)throw 0;push();setState(JSON.stringify(o));$('#dlg').close();toast('Loaded')}catch(e){$('#jm').textContent='That JSON isn’t a saved head from this lab.'}};
 /* ---------- cosmos: sky colours, textures, stars and real objects ---------- */
-let mode='auto',focused=true,asp=1,selO=0,ccat='planet';
+let mode='full',focused=true,asp=1,selO=0,ccat='planet';
 const BGP={deep:['Deep space','#1b1540','#05030d'],violet:['Violet nebula','#43217d','#0a0520'],dusk:['Mars dusk','#8a3f2c','#150812'],teal:['Aurora teal','#115a6b','#03121a'],dawn:['Cosmic dawn','#a2518f','#1b1240'],ocean:['Deep blue','#123b8c','#030a1f'],void:['The void','#14141f','#000000']};
 const CATS=[['planet','Planets'],['moon','Moons'],['rock','Asteroids & dwarfs'],['star','Stars'],['spark','Sparkles'],['comet','Comets'],['meteor','Meteors'],['neb','Nebulae & clusters'],['gal','Galaxies'],['ext','Extreme space'],['craft','Spacecraft'],['const','Constellations']];
 const mixc=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -450,8 +450,8 @@ function railOn(){const r=$('#rail');r.querySelectorAll('.on').forEach(b=>b.clas
 const rr=r.getBoundingClientRect(),ar=a.getBoundingClientRect(),v=r.scrollHeight>r.clientHeight+2&&r.scrollWidth<=r.clientWidth+2;
 if(v){if(ar.top<rr.top||ar.bottom>rr.bottom)r.scrollBy({top:ar.top+ar.height/2-(rr.top+rr.height/2),behavior:'smooth'})}else if(ar.left<rr.left||ar.right>rr.right)r.scrollBy({left:ar.left+ar.width/2-(rr.left+rr.width/2),behavior:'smooth'})}
 function goTab(t){hideHint();const pb=$('#pb');
-if(t===tab){if(mode!=='auto'){mode='auto';focused=true;vmUp()}else focused=!focused;setView(true);return}
-const was=tab;ptop[was]=pb.scrollTop;tab=t;mode='auto';focused=true;vmUp();railOn();drawPanel();pb.scrollTop=ptop[t]||0;
+if(t===tab){if(mode==='auto'){focused=!focused;setView(true)}return}
+const was=tab;ptop[was]=pb.scrollTop;tab=t;focused=true;railOn();drawPanel();pb.scrollTop=ptop[t]||0;
 if(isSky(t)||isSky(was))drawBG();setView(true)}
 function toast(msg,undoable){const t=$('#toast');t.textContent='';const sp=document.createElement('span');sp.textContent=msg;t.append(sp);if(undoable){const b=document.createElement('button');b.textContent='Undo';b.dataset.undo=1;t.append(b)}t.classList.add('on');hideHint();clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undoable?4500:2000)}
 $('#toast').onclick=e=>{if(e.target.closest('[data-undo]')){undo();$('#toast').classList.remove('on')}};
